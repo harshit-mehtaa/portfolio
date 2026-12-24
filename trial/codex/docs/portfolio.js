@@ -9,7 +9,7 @@ const screens = [
   ['budgets', 'Budgets', 'Check the month-end forecast',
     'At the current pace, the family is projected to spend ₹78,090 of its ₹79,500 budget. That leaves a buffer of ₹1,410.'],
   ['mobile', 'Mobile', 'Check balances on a phone',
-    'The same family overview rearranges into a single column, with a bottom navigation bar for recording purchases on the go.']
+    'On a phone, the dashboard stacks the balances in one column. The button to add a purchase stays within reach at the bottom.']
 ]
 
 const byId = id => document.getElementById(id)
@@ -226,10 +226,11 @@ for (const link of document.querySelectorAll('[data-service]')) {
   }
 }
 function compose() {
-  const body = ['Hi Harshit,', '', 'I’d like to discuss a project.', 'Project type: ' + service.value,
-    '', goal.value.trim()]
+  const body = ['Hi Harshit,', '']
+  if (service.selectedIndex) body.push('Project type: ' + service.value, '')
+  body.push(goal.value.trim())
   if (timeline.value.trim()) body.push('', 'Target date: ' + timeline.value.trim())
-  body.push('', 'Could we discuss scope, timing and a quote?')
+  body.push('', 'Could you let me know how you’d approach this and what it might cost?')
   return body.join('\n')
 }
 form.oninput = resetFeedback

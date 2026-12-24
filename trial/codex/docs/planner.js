@@ -10,8 +10,8 @@
   const hint = byId('plan-hint')
   const fields = byId('plan-fields')
   const examples = [
-    'Our support team spends hours answering the same questions. We want customers to find answers in our help articles and see the source.',
-    'We want to compare weekly sales from each store in one dashboard. Managers currently send Excel sheets.',
+    'We keep answering the same questions by email. Could a chatbot use our help articles to answer customers and link to the right page?',
+    'Every Friday I merge Excel sheets from three stores. I’d like one dashboard where I can compare weekly sales.',
     'Our clients want to explore the rooms before we renovate their apartment and watch a short film.'
   ]
   const chips = [...dialog.querySelectorAll('.examples button')]
