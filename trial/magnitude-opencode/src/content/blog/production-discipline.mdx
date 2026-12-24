@@ -1,0 +1,14 @@
+---
+title: "What building a family expense tracker taught me about production discipline"
+date: "2026-11-10"
+summary: "A personal project, held to production standards: Docker, Nginx, CI, 100% backend coverage, and seeded demo data."
+---
+
+The [expense tracker](/projects/expense-tracker) started as a personal need — tracking family finances for an Indian household — but I held it to production standards anyway:
+
+- **Docker Compose + Nginx** from day one. "Works on my machine" is not a deployment story.
+- **100% backend test coverage.** The API is fully tested so refactors are fear-free — and so AI agents can be verified mechanically.
+- **CI on every push.** GitHub Actions runs tests and lint automatically; red builds don't merge.
+- **`make seed-demo`** seeds a demo family, so anyone can explore the app end-to-end without setup pain.
+
+The lesson: discipline compounds. Because the project was tested and containerized from the start, adding features later was cheap — and the AI-agent pipeline could operate on it safely. Personal projects are the best place to build habits that professional work then inherits.

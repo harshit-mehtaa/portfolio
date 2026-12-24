@@ -1,0 +1,21 @@
+---
+title: "Shipping production software with an AI agent pipeline"
+date: "2026-12-15"
+summary: "Why I run every feature through ANALYZE → PLAN → APPROVE → IMPLEMENT → REVIEW → COMMIT, and what keeps the agents honest."
+---
+
+AI coding assistants are powerful and reckless in equal measure. The failure mode isn't bad code — it's unreviewed code that looks right. So I built a pipeline that makes AI contribution auditable:
+
+1. **ANALYZE** — agents ground themselves in the actual codebase before touching anything.
+2. **PLAN** — a written plan: files, risks, test strategy. No code exists yet.
+3. **APPROVE** — a human gate. I approve, revise, or reject the plan.
+4. **IMPLEMENT** — scoped sub-agents execute the plan; small context, contained failures.
+5. **REVIEW** — an independent agent checks the diff against the plan and quality bars.
+6. **COMMIT** — CI runs; only green, reviewed changes land.
+
+Two details matter most:
+
+- **Tier-based model routing.** Planning and review get strong models; mechanical work gets cheap ones. Cost follows difficulty.
+- **Tests as the truth.** My flagship project has 100% backend test coverage precisely so that agent output can be verified mechanically, not just eyeballed.
+
+The result: I ship faster, and every line in the repo has a human-approved plan and a passing test behind it. That's the pitch I'd make to any team adopting AI-assisted development.

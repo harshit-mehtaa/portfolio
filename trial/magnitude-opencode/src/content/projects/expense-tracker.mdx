@@ -1,0 +1,37 @@
+---
+title: "Expense Tracker — production-grade family finance"
+date: "2026-12-01"
+summary: "A personal finance tracker for Indian families, built like a production system: Docker-deployed, fully tested backend, CI, and an AI-agent development pipeline."
+repo: "https://github.com/harshit-mehtaa/expense-tracker"
+stack: ["React", "Express", "Prisma", "PostgreSQL", "Docker", "Nginx", "GitHub Actions"]
+---
+
+## What it is
+
+A family expense tracker designed for Indian households: shared budgets, category-wise tracking, and reporting that a non-technical family member can actually use. It is deliberately built the way a production system is — not as a tutorial project.
+
+## Architecture
+
+- **Frontend:** React
+- **Backend:** Express with Prisma ORM over PostgreSQL
+- **Deployment:** Docker Compose with Nginx as reverse proxy
+- **Demo data:** `make seed-demo` seeds a demo family so the app can be explored end-to-end
+
+## Engineering discipline
+
+- **100% backend test coverage** — the API layer is fully tested, so refactors are safe.
+- **CI on every push** — tests and lint run automatically via GitHub Actions.
+- **Security-minded** — input validation, parameterized queries through Prisma, secrets kept out of the repo.
+
+## Built with an AI-agent pipeline
+
+Development followed a structured agentic workflow (documented in the AI case study): ANALYZE → PLAN → APPROVE → IMPLEMENT → REVIEW → COMMIT, with tier-based model routing and sub-agents. Humans approve plans; agents do the mechanical work; review gates keep quality high.
+
+## What this demonstrates
+
+- Full-stack competence across React, Express, Prisma, PostgreSQL
+- Real deployment skills (Docker, Nginx, CI)
+- Testing as a first-class habit
+- Modern AI-assisted development workflow applied to a real product
+
+*A public live demo is planned (Phase 2) — the repo link above shows the full implementation.*

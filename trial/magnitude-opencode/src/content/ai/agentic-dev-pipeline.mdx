@@ -1,0 +1,36 @@
+---
+title: "An agentic development pipeline: how I build software with AI agents"
+date: "2026-12-10"
+summary: "The multi-agent workflow I use day to day — ANALYZE, PLAN, APPROVE, IMPLEMENT, REVIEW, COMMIT — with tier-based model routing and sub-agents."
+---
+
+## The idea
+
+I treat AI agents as a team, not a autocomplete box. Every feature goes through a fixed pipeline with human approval gates:
+
+```
+ANALYZE → PLAN → APPROVE → IMPLEMENT → REVIEW → COMMIT
+```
+
+- **ANALYZE** — agents read the codebase and produce a grounded understanding of the task.
+- **PLAN** — a planning agent drafts an implementation plan: files touched, risks, test strategy.
+- **APPROVE** — a human (me) approves or revises the plan before any code is written.
+- **IMPLEMENT** — worker agents execute the plan in scoped sub-agents.
+- **REVIEW** — a separate review agent checks the diff against the plan and quality bars.
+- **COMMIT** — only reviewed, passing changes get committed, with CI as the final gate.
+
+## Tier-based model routing
+
+Not every step needs the strongest model. I route each stage to a model tier matched to its difficulty: cheap/fast models for mechanical work, stronger models for planning and review. This keeps cost low without sacrificing quality where it matters.
+
+## Sub-agents
+
+Implementation runs in isolated sub-agents with narrow scopes — one agent per concern — so context stays small, failures stay contained, and reviews stay meaningful.
+
+## Evidence
+
+This pipeline is not a theory: it produced my flagship project, the [expense tracker](/projects/expense-tracker) — a Docker-deployed, 100%-backend-tested, CI-covered full-stack application.
+
+## Why this matters to employers
+
+AI-assisted development only works with engineering discipline around it. I have that discipline — tests, review, CI — and I know how to make agents operate inside it.

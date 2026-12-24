@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-pillar-engineering: #34d399;
+  --color-pillar-ai: #a78bfa;
+  --color-pillar-visualization: #22d3ee;
+}
+
+body {
+  background-color: #09090b;
+  color: #e4e4e7;
+}
+
+::selection {
+  background-color: rgba(167, 139, 250, 0.4);
+}
