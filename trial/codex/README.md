@@ -1,10 +1,12 @@
 # Harshit Meta
 
-Open [docs/index.html](docs/index.html) in a browser. No installation or build required.
+Open [docs/index.html](docs/index.html) in a browser. This site needs no build step or runtime dependencies. Paths in this guide are relative to this README, which is in `trial/codex/` in the portfolio repository.
+
+For a local web preview, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` here. Open [the home page](http://127.0.0.1:8000/), [the planner](http://127.0.0.1:8000/#planner), [the finance tour](http://127.0.0.1:8000/#tour) or [the renovation case study](http://127.0.0.1:8000/#house).
 
 ## AI Project Planner
 
-Open the first project or use `index.html#planner` to launch the demo directly. Try a sample or enter an English project description. Choose the project type, edit the feature selection and answer the follow-up question. Visitors can download the result as plain text or review it in the inquiry form before sharing.
+Open the first project or use `index.html#planner` to launch the demo directly. Try a sample or enter an English project description. Choose the project type, edit the feature selection and answer the follow-up question. Visitors can download the result as plain text or review it in the inquiry form before sharing. Example edits and the visitor’s own idea stay separate in page memory. Refreshing the page clears those edits.
 
 - `docs/planner-model.js` contains the labeled examples and scope checklists. It builds normalized TF-IDF vectors for words and adjacent word pairs, then uses a weighted vote from up to seven nearest examples. There is a separate rule for combined 3D tours and films.
 - `docs/planner.js` handles recommendations, local download and the handoff to the contact form. Processing stays in the browser. No account, model download, backend or API key is required.
@@ -43,20 +45,16 @@ The project card is at `#renovation` and its case study is in the `#house` dialo
 1. When ready to share, put the walkthrough at `docs/walkthrough/index.html`. Preserve any supporting folders and use relative paths for models, scripts and textures.
 2. In `docs/index.html`, move the “Explore the house” link outside the HTML comment. Enable the film link separately when available. For a large 4K file, replace `renovation.mp4` with the hosted video URL before enabling it.
 3. Replace the illustration in both the project card and case study when a still is available. Update both captions, the dimensions and the alt text.
-4. Run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository root and visit [the project section](http://127.0.0.1:8000/#renovation). Test loading assets and navigating the walkthrough before publishing.
+4. Preview the site locally. Test loading assets and navigating the walkthrough before publishing.
 
-## Publish with GitHub Pages
+## Verify changes
 
-From this directory, with GitHub CLI signed in to harshit-mehtaa, run the following once if you want a public repository named portfolio.
+- Run `node --test tests/planner.test.cjs` for the classifier checks. No packages are required.
+- For optional browser tests, use an environment with Playwright and Chromium installed and run `node tests/browser.cjs`. With Google Chrome installed, use `BROWSER_CHANNEL=chrome node tests/browser.cjs`. The browser suite uses local files, blocks external HTTP requests and substitutes a test clipboard.
+- Check both color schemes, keyboard navigation and the inquiry flow before publishing. The email button opens a draft in the visitor’s configured mail app.
 
-    gh repo create portfolio --public --source=. --remote=origin --push
+## Hosting
 
-In the repository, open Settings → Pages. Choose Deploy from a branch, select main and /docs, then save. The expected address is https://harshit-mehtaa.github.io/portfolio/ once deployment completes.
+Set the static host’s publish directory to `trial/codex/docs` when deploying from the portfolio repository, or `docs` when deploying from the standalone archive. Keep the relative asset paths intact. The other trial folders, tests and README can stay out of the published files.
 
-For future updates, review changes with git diff, then run
-
-    git add docs
-    git commit -m "Update portfolio"
-    git push
-
-Other static hosts can serve the docs directory directly.
+For GitHub Pages with a custom deployment workflow, use `trial/codex/docs` as the artifact path. A push to the repository alone does not configure hosting.

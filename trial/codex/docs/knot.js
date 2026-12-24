@@ -3,7 +3,7 @@ const ctx = canvas.getContext('2d')
 const button = document.querySelector('#about button')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 let paused = motion.matches
-let visible = true
+let visible = false
 let angle = -.25
 let last = 0
 let frame
@@ -22,7 +22,7 @@ function draw() {
   const h = canvas.height
   ctx.resetTransform()
   ctx.clearRect(0,0,w,h)
-  ctx.translate(w/2,h*.46)
+  ctx.translate(w/2,h/2)
   ctx.scale(h/7.8,h/7.8)
   const rings = []
   for(let i=0;i<320;i++){
@@ -49,15 +49,29 @@ function tick(now){
 }
 function update(){
   cancelAnimationFrame(frame)
-  button.textContent=paused?'Play ▷':'Pause Ⅱ'
-  if(visible && !paused) frame=requestAnimationFrame(tick)
+  button.textContent=paused?'Play':'Pause'
+  button.setAttribute('aria-label',button.textContent+' knot animation')
+  if(visible && !paused && !document.hidden && !document.querySelector('dialog[open]')) {
+    last=performance.now()
+    frame=requestAnimationFrame(tick)
+  }
 }
 button.onclick=()=>{paused=!paused;update()}
 motion.onchange=()=>{paused=motion.matches;update()}
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(canvas)
-new ResizeObserver(()=>{
-  canvas.width=canvas.clientWidth*2
-  canvas.height=canvas.clientHeight*2
-  draw()
-}).observe(canvas)
-update()
+if(ctx && window.IntersectionObserver && window.ResizeObserver) {
+  canvas.closest('figure').hidden = false
+  document.addEventListener('visibilitychange',update)
+  const modalObserver = new MutationObserver(update)
+  for(const dialog of document.querySelectorAll('dialog')) {
+    modalObserver.observe(dialog, {attributes:true,attributeFilter:['open']})
+  }
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(canvas)
+  new ResizeObserver(([entry])=>{
+    const scale = Math.min(window.devicePixelRatio || 1, 2)
+    const {width,height} = entry.contentRect
+    canvas.width = Math.round(width*scale)
+    canvas.height = Math.round(height*scale)
+    draw()
+  }).observe(canvas)
+  update()
+}

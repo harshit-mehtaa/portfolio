@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -14,6 +14,16 @@
     } catch { /* Storage may be disabled. */ }
   </script>
   <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      #intro, .hero a[data-dialog="planner"], #ai {display:none}
+      @media (max-width:760px) {
+        header {position:relative}
+        .bar {flex-wrap:wrap;height:auto;padding-top:12px}
+        #navigation {display:flex;order:3;width:100%;gap:4px}
+      }
+    </style>
+  </noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='orangered'/%3E%3C/svg%3E">
   <script defer src="knot.js"></script>
   <script defer src="portfolio.js"></script>
@@ -21,10 +31,17 @@
   <script defer src="planner.js"></script>
 </head>
 <body id="top">
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
       <a href="#top" class="brand"><strong aria-hidden="true">hm<span>.</span></strong>Harshit Meta</a>
-      <nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav>
+      <button class="menu" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 5h16M2 10h16M2 15h16"/>
+          <path d="M4 4l12 12M16 4 4 16"/>
+        </svg>
+      </button>
+      <nav id="navigation" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav>
       <div class="header-actions">
         <label class="theme" hidden title="Choose a theme">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -38,19 +55,20 @@
             <option value="dark">Dark</option>
           </select>
         </label>
-        <a class="button" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#contact">Start a project <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </header>
-  <main class="wrap">
+  <main class="wrap" id="main" tabindex="-1">
     <section class="hero" aria-label="Introduction">
       <div>
         <div class="label role">AI-Focused Full-Stack Developer</div>
-        <h1>AI tools, web apps<br><span>&amp;</span> 3D walkthroughs<span>.</span></h1>
+        <h1>AI tools, web apps<br> <span>&amp;</span> 3D walkthroughs<span>.</span></h1>
       </div>
       <div>
-        <p>Have an idea? Try my AI planner to turn it into a project brief you can edit and keep.</p>
-        <a class="text-link" href="#planner" data-dialog="planner">Try the AI planner <span aria-hidden="true">↗</span></a>
+        <noscript><p>I build tools for managing data, planning projects and exploring spaces in 3D.</p><a class="text-link" href="#contact">Discuss a project</a></noscript>
+        <p id="intro">Have an idea? Try my AI planner to turn it into a project brief you can edit and keep.</p>
+        <a class="text-link" href="#planner" data-dialog="planner">Try the AI planner <span aria-hidden="true">→</span></a>
       </div>
     </section>
     <section id="work" aria-labelledby="work-title">
@@ -80,82 +98,86 @@
             </div>
             <h3>Cookbook</h3>
             <p>Find recipes by ingredient, adjust portions for your guests and follow one step at a time in cooking mode.</p>
-            <strong class="text-link">Open Cookbook <span aria-hidden="true">↗</span></strong>
+            <strong class="text-link">Open Cookbook <span aria-hidden="true">↗</span><span class="sr-only"> (opens a new tab)</span></strong>
           </a>
         </article>
         <article id="finance">
-          <a class="project" href="screens/overview.png" data-dialog="tour">
+          <a class="project" href="screens/overview.png" data-dialog="tour" data-caption="Tour the app">
             <div class="cover dashboard">
               <img class="desktop" src="screens/overview.png" alt="Family Finance Tracker dashboard on desktop" width="1980" height="1350" fetchpriority="high">
               <img class="mobile" src="screens/mobile.png" alt="Phone view" width="585" height="1268">
               <small>App screens · Sample data</small>
             </div>
             <h3>Family Finance Tracker</h3>
-            <p>Families can import bank statements, check spending against a budget and see what’s left for the month.</p>
-            <strong class="text-link">Tour the app <span aria-hidden="true">→</span></strong>
+            <p>Import bank statements, track spending and see how much of the family budget remains.</p>
+            <strong class="text-link"><span class="caption">View the dashboard</span> <span aria-hidden="true">→</span></strong>
           </a>
         </article>
         <article id="renovation">
-          <a class="project" href="room.svg" data-dialog="house">
+          <a class="project" href="room.svg" data-dialog="house" data-caption="Read the case study">
             <div class="cover room">
               <img src="room.svg" width="800" height="630" alt="Illustrated walking route through a sample living room and kitchen">
               <small>Concept illustration</small>
             </div>
             <h3>3D Home Walkthrough</h3>
-            <p>During a renovation, my client could explore the home with game controls or watch a 4K ray-traced film.</p>
-            <strong class="text-link">Read the case study <span aria-hidden="true">→</span></strong>
+            <p>A homeowner could preview their renovation in an interactive 3D tour and a 4K ray-traced film.</p>
+            <strong class="text-link"><span class="caption">View illustration</span> <span aria-hidden="true">→</span></strong>
           </a>
         </article>
       </div>
     </section>
 
-    <section id="services" class="split">
-      <div><h2 class="label">Services</h2><h3>What do you<br>need built<span>?</span></h3></div>
+    <section id="services" class="split" aria-labelledby="services-title">
+      <div>
+        <h2 class="label" id="services-title">Services</h2>
+        <h3>What do you<br> need built<span>?</span></h3>
+        <p>Choose a service to start your inquiry.</p>
+      </div>
       <div class="services">
         <a href="#contact" data-service="Web app or dashboard">
-          <h4>Web apps &amp; dashboards <span>↗</span></h4>
+          <h4>Web apps &amp; dashboards <span aria-hidden="true">↗</span></h4>
           <p>Bring spreadsheet data, recurring tasks and reporting into one browser app your team can use on desktop and mobile.</p>
         </a>
         <a href="#contact" data-service="Interactive 3D walkthrough">
-          <h4>Interactive 3D walkthroughs <span>↗</span></h4>
+          <h4>Interactive 3D walkthroughs <span aria-hidden="true">↗</span></h4>
           <p>Give clients a browser-based tour they can navigate at their own pace to review a proposed layout.</p>
         </a>
         <a href="#contact" data-service="4K architectural film">
-          <h4>4K architectural films <span>↗</span></h4>
+          <h4>4K architectural films <span aria-hidden="true">↗</span></h4>
           <p>Show clients how light and materials work together in a rendered video they can replay and share.</p>
         </a>
         <a href="#contact" data-service="AI tool or automation">
-          <h4>AI tools &amp; automation <span>↗</span></h4>
+          <h4>AI tools &amp; automation <span aria-hidden="true">↗</span></h4>
           <p>Sort incoming requests, suggest next steps and let your team review uncertain matches before acting.</p>
         </a>
       </div>
     </section>
 
-    <section id="about" class="split">
-      <figure>
-        <canvas aria-label="An animated orange torus knot drawn with looping lines"></canvas>
-        <figcaption>Generative study · Torus knot <button type="button">Pause Ⅱ</button></figcaption>
+    <section id="about" class="split" aria-labelledby="about-title">
+      <figure hidden>
+        <canvas role="img" aria-label="An animated orange torus knot drawn with looping lines"></canvas>
+        <figcaption>Generative study · Torus knot <button type="button">Pause</button></figcaption>
       </figure>
       <div>
-        <h2 class="label">About me</h2>
+        <h2 id="about-title" class="label">About me</h2>
         <h3>I’m Harshit Meta<span>.</span></h3>
         <p>I’m an AI-focused full-stack developer. I build web apps with React, TypeScript, Express and PostgreSQL, and I create interactive 3D experiences for the browser.</p>
-        <p>I like building tools that leave the final decision with you. My project planner matches your idea to examples in the browser. You can change its recommendation, remove features and take the brief with you.</p>
-        <div class="links"><a href="https://www.linkedin.com/in/harshit-mehtaa">LinkedIn ↗</a></div>
+        <p>I design tools that make decisions easier to check. My finance tracker separates transfers from spending, and my AI planner lets you change its recommendation before sharing a brief.</p>
+        <div class="links"><a href="https://www.linkedin.com/in/harshit-mehtaa">LinkedIn <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
-    <section id="contact" class="split">
+    <section id="contact" class="split" aria-labelledby="contact-title">
       <div>
-        <h2 class="label">Start a project</h2>
-        <h3>What are you<br>working on<span>?</span></h3>
+        <h2 id="contact-title" class="label">Start a project</h2>
+        <h3>What are you<br> working on<span>?</span></h3>
         <p>Tell me who it’s for and what they should be able to do. We can use that to agree on scope, timing and a quote.</p>
         <div class="links">
           <a id="email" href="mailto:hdm23061993@gmail.com">hdm23061993@gmail.com</a>
-          <a href="https://www.linkedin.com/in/harshit-mehtaa">LinkedIn ↗</a>
+          <a href="https://www.linkedin.com/in/harshit-mehtaa">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <form hidden id="brief">
+      <form hidden id="brief" aria-label="Project inquiry">
         <label for="service">What do you need?</label>
         <select id="service">
           <option>Let’s discuss</option>
@@ -168,7 +190,7 @@
         <label for="goal">Your project</label>
         <textarea id="goal" rows="4" maxlength="1200" required placeholder="We need a dashboard to track orders across three stores."></textarea>
         <label for="timeline">Target date (optional)</label>
-        <input id="timeline" maxlength="70" placeholder="For example, end of March">
+        <input type="text" id="timeline" maxlength="70" placeholder="For example, end of March">
         <div class="actions">
           <button class="button" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
           <button class="text-link" type="button" id="copy">Copy brief</button>
@@ -178,23 +200,24 @@
       </form>
     </section>
   </main>
-  <footer class="wrap">© Harshit Meta <a href="#top">Back to top ↑</a></footer>
+  <footer class="wrap">© Harshit Meta <a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
 
   <dialog id="planner" aria-labelledby="planner-title">
-    <div class="dialog-head"><h2 id="planner-title">AI Project Planner</h2><button class="close" aria-label="Close project planner">×</button></div>
+    <div class="dialog-head"><h2 id="planner-title">AI Project Planner</h2><button type="button" class="close" aria-label="Close project planner">×</button></div>
     <div class="planning">
       <form id="idea-form">
-        <label class="label" for="idea">Your idea</label>
+        <label class="label" for="idea">Project idea</label>
         <h3>What should be easier?</h3>
         <p>Describe your goal in English or try an example.</p>
         <div class="examples" role="group" aria-label="Example requests">
           <button type="button">Support</button>
           <button type="button">Sales</button>
           <button type="button">Renovation</button>
+          <button type="button" id="own-idea">My idea</button>
         </div>
         <textarea id="idea" maxlength="400" rows="5" required placeholder="Our team needs a way to…" autocomplete="off"></textarea>
         <div class="actions">
-          <button class="button">Suggest a scope →</button>
+          <button type="submit" class="button">Suggest a scope <span aria-hidden="true">→</span></button>
           <button class="text-link" id="clear-idea" type="button">Clear</button>
         </div>
         <p class="note">Runs on this device. No sign-in or upload.</p>
@@ -205,16 +228,16 @@
         </details>
       </form>
       <section id="plan-result" aria-label="Suggested project scope">
-        <div class="label" id="plan-label" tabindex="-1">Suggested scope</div>
+        <h3 class="label" id="plan-label" tabindex="-1">Suggested scope</h3>
         <p id="plan-hint" role="status"></p>
         <div id="plan-fields">
           <label for="plan-type">Project type</label>
           <select id="plan-type"></select>
           <fieldset id="scope"><legend>Include in the first version</legend></fieldset>
-          <label for="answer" id="question"></label>
-          <input id="answer" maxlength="160" placeholder="Optional answer" autocomplete="off">
+          <label for="answer" id="question">What should the project achieve?</label>
+          <input type="text" id="answer" maxlength="160" placeholder="Optional answer" autocomplete="off">
           <div class="actions">
-            <button type="button" id="use-plan" class="button">Use in inquiry ↗</button>
+            <button type="button" id="use-plan" class="button">Use in inquiry <span aria-hidden="true">↓</span></button>
             <button type="button" id="save-plan" class="text-link">Download .txt</button>
           </div>
         </div>
@@ -223,33 +246,33 @@
   </dialog>
 
   <dialog id="tour" aria-labelledby="tour-title">
-    <div class="dialog-head"><h2 id="tour-title">Family Finance Tracker</h2><button class="close" aria-label="Close app tour">×</button></div>
+    <div class="dialog-head"><h2 id="tour-title">Family Finance Tracker</h2><button type="button" class="close" aria-label="Close app tour">×</button></div>
     <div class="tour-content">
       <div class="slides" role="group" aria-label="Choose an app screen"></div>
       <div class="viewer">
         <a id="full" href="screens/overview.png" target="_blank" rel="noopener" title="Open full-size screenshot in a new tab">
-          <img id="screen" alt="Finance dashboard">
+          <img id="screen" src="screens/overview.png" alt="Finance dashboard">
         </a>
       </div>
       <div class="controls">
-        <button id="prev" aria-label="Previous screen">←</button>
+        <button type="button" id="prev" aria-label="Previous screen">←</button>
         <small id="count"></small>
-        <button id="next" aria-label="Next screen">→</button>
-        <a class="enlarge" href="screens/overview.png" target="_blank" rel="noopener">Full size ↗</a>
+        <button type="button" id="next" aria-label="Next screen">→</button>
+        <a class="enlarge" href="screens/overview.png" target="_blank" rel="noopener">Full size <span aria-hidden="true">↗</span><span class="sr-only"> (opens a new tab)</span></a>
       </div>
       <div aria-live="polite" aria-atomic="true">
-        <h3 id="step"></h3>
+        <h3 id="step">Household overview</h3>
         <p id="caption"></p>
       </div>
       <p class="note">Product screenshots with fictional figures. This self-hosted app uses React, TypeScript, Express, PostgreSQL and Docker.</p>
       <div class="actions">
-        <a class="button" href="#contact" data-service="Web app or dashboard">Discuss a web app ↗</a>
+        <a class="button" href="#contact" data-service="Web app or dashboard">Discuss a web app <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </dialog>
 
   <dialog id="house" aria-labelledby="house-title">
-    <div class="dialog-head"><h2 id="house-title">Home Renovation Walkthrough</h2><button class="close" aria-label="Close case study">×</button></div>
+    <div class="dialog-head"><h2 id="house-title">Home Renovation Walkthrough</h2><button type="button" class="close" aria-label="Close case study">×</button></div>
     <div class="case">
       <figure>
         <img src="room.svg" width="800" height="630" alt="Sample walking path between the kitchen and living space">
@@ -266,7 +289,7 @@
         <a href="walkthrough/index.html" class="text-link">Explore the house ↗</a>
         <a href="renovation.mp4" class="text-link">Watch the 4K film ↗</a>
         -->
-        <a class="button" href="#contact" data-service="Walkthrough and film">Discuss a 3D project ↗</a>
+        <a class="button" href="#contact" data-service="Walkthrough and film">Discuss a 3D project <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </dialog>

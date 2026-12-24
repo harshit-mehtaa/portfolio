@@ -13,6 +13,29 @@ const screens = [
 ]
 
 const byId = id => document.getElementById(id)
+const menu = document.querySelector('.menu')
+const navigation = byId('navigation')
+menu.hidden = false
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false')
+}
+menu.onclick = () => {
+  menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true')
+}
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) closeMenu()
+})
+document.addEventListener('focusin', event => {
+  if (!menu.contains(event.target) && !navigation.contains(event.target)) closeMenu()
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu()
+    menu.focus()
+  }
+})
+matchMedia('(max-width: 760px)').addEventListener('change', closeMenu)
+
 const theme = byId('theme')
 function setTheme(preference) {
   const root = document.documentElement
@@ -37,6 +60,7 @@ window.addEventListener('storage', event => {
 const tour = byId('tour')
 const screenButtons = screens.map(([, label], index) => {
   const tab = document.createElement('button')
+  tab.type = 'button'
   tab.textContent = label
   tab.onclick = () => showScreen(index)
   tour.querySelector('.slides').append(tab)
@@ -60,6 +84,7 @@ function showScreen(index) {
 byId('prev').onclick = () => showScreen(current - 1)
 byId('next').onclick = () => showScreen(current + 1)
 tour.addEventListener('keydown', event => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return
   if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     event.preventDefault()
     showScreen(current + (event.key === 'ArrowRight' ? 1 : -1))
@@ -67,26 +92,76 @@ tour.addEventListener('keydown', event => {
   }
 })
 
-for (const trigger of document.querySelectorAll('[data-dialog]')) {
+// Dialog fragments are shareable and participate in Back/Forward navigation.
+function ordinaryClick(event) {
+  return !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0
+}
+const triggers = [...document.querySelectorAll('[data-dialog]')]
+let returnTo
+function syncDialog() {
+  const target = byId(location.hash.slice(1))
+  for (const dialog of document.querySelectorAll('dialog[open]')) {
+    if (dialog !== target) dialog.close()
+  }
+  // Restoring a fragment can move focus to the previous section after close().
+  // Return keyboard users to the exact link that launched the dialog.
+  if (returnTo && !target?.matches('dialog')) {
+    const {trigger, y} = returnTo
+    returnTo = null
+    window.scrollTo({top:y, behavior:'instant'})
+    trigger.focus({preventScroll:true})
+  }
+  if (!target?.matches('dialog') || !target.showModal || target.open) return
+  const trigger = triggers[history.state?.opener]
+  if (trigger) returnTo = {trigger, y:window.scrollY}
+  if (target === tour) showScreen(0)
+  target.showModal()
+  target.scrollTop = 0
+}
+
+function dismiss(dialog) {
+  if (history.state?.portfolioDialog === dialog.id) {
+    history.back()
+    return
+  }
+  dialog.close()
+  if (location.hash === '#' + dialog.id) {
+    // A visitor arriving via a direct link has no previous site entry.
+    history.replaceState(null, '', location.pathname + location.search)
+    triggers.find(t => t.dataset.dialog === dialog.id)?.focus()
+  }
+}
+for (const [opener, trigger] of triggers.entries()) {
   const dialog = byId(trigger.dataset.dialog)
   if (!dialog.showModal) continue
   trigger.setAttribute('aria-haspopup', 'dialog')
+  trigger.setAttribute('aria-controls', dialog.id)
+  trigger.href = '#' + dialog.id
+  if (trigger.dataset.caption) trigger.querySelector('.caption').textContent = trigger.dataset.caption
   trigger.onclick = event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (!ordinaryClick(event)) return
     event.preventDefault()
-    if (dialog === tour) showScreen(0)
-    dialog.showModal()
-    dialog.scrollTop = 0
-  }
-  dialog.querySelector('.close').onclick = () => dialog.close()
-  dialog.onclick = event => {
-    if (event.target === dialog) {
-      const rect = dialog.getBoundingClientRect()
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close()
-    }
+    trigger.focus({preventScroll:true})
+    history.pushState({portfolioDialog:dialog.id, opener}, '', trigger.hash)
+    syncDialog()
   }
 }
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').onclick = () => dismiss(dialog)
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault()
+    dismiss(dialog)
+  })
+  dialog.onclick = event => {
+    if (event.target !== dialog) return
+    const rect = dialog.getBoundingClientRect()
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dismiss(dialog)
+  }
+}
+window.addEventListener('hashchange', syncDialog)
+window.addEventListener('pageshow', syncDialog)
+document.addEventListener('DOMContentLoaded', syncDialog)
 
 // Prepare a draft locally. No submission service or client data storage.
 const form = byId('brief')
@@ -105,32 +180,49 @@ const examples = {
 function updateExample() {
   goal.placeholder = examples[service.value] || 'We need a dashboard to track orders across three stores.'
 }
+let copyVersion = 0
 function resetFeedback() {
+  copyVersion++
   feedback.textContent = defaultMessage
   fallback.hidden = true
+  fallback.value = ''
   goal.setCustomValidity('')
+}
+function startInquiry(type, text) {
+  const activeDialog = document.querySelector('dialog[open]')
+  returnTo = null
+  activeDialog?.close()
+  service.value = type
+  if (text !== undefined) {
+    goal.value = text
+    goal.rows = 9
+    goal.setSelectionRange(0, 0)
+    goal.scrollTop = 0
+  }
+  updateExample()
+  resetFeedback()
+  if (location.hash !== '#contact') {
+    if (activeDialog) history.replaceState(null, '', '#contact')
+    else history.pushState(null, '', '#contact')
+  }
+  // Keep the actual fields in view on short screens, even with a long draft.
+  const compact = matchMedia('(max-width: 760px), (max-height: 700px)').matches
+  const target = compact ? form : byId('contact')
+  target.scrollIntoView({block:'start', behavior:'instant'})
+  if (text !== undefined) goal.focus({preventScroll:true})
+  else service.focus({preventScroll:true})
 }
 function usePlannerBrief(type, text) {
   if (goal.value.trim() && goal.value !== text &&
       !window.confirm('Replace the existing project description in your inquiry with this brief?')) return
-  byId('planner').close()
-  service.value = type
-  goal.value = text
-  goal.rows = 9
-  updateExample()
-  resetFeedback()
-  window.location.hash = 'contact'
-  byId('contact').scrollIntoView()
-  goal.focus({preventScroll:true})
-  goal.setSelectionRange(0, 0)
+  startInquiry(type, text)
 }
 service.onchange = updateExample
 for (const link of document.querySelectorAll('[data-service]')) {
-  link.onclick = () => {
-    link.closest('dialog')?.close()
-    service.value = link.dataset.service
-    updateExample()
-    resetFeedback()
+  link.onclick = event => {
+    if (!ordinaryClick(event)) return
+    event.preventDefault()
+    startInquiry(link.dataset.service)
   }
 }
 function compose() {
@@ -148,21 +240,28 @@ function validate() {
 form.onsubmit = event => {
   event.preventDefault()
   if (!validate()) return
+  resetFeedback()
   const subject = service.selectedIndex ? 'Project inquiry — ' + service.value : 'Project inquiry'
   feedback.textContent = 'If your email app didn’t open, copy the brief and email it to ' + byId('email').textContent + '.'
   window.location.href = byId('email').href + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(compose())
 }
 byId('copy').onclick = async () => {
   if (!validate()) return
+  resetFeedback()
+  const version = copyVersion
   const brief = compose()
   try {
     await navigator.clipboard.writeText(brief)
+    if (version !== copyVersion) return
     feedback.textContent = 'Brief copied. Paste it into an email or LinkedIn message.'
   } catch {
+    if (version !== copyVersion) return
     fallback.hidden = false
     fallback.value = brief
+    fallback.focus()
     fallback.select()
     feedback.textContent = 'Copy the selected text below into an email or LinkedIn message.'
   }
 }
+updateExample()
 form.hidden = false

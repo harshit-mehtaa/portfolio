@@ -15,24 +15,41 @@
     'Our clients want to explore the rooms before we renovate their apartment and watch a short film.'
   ]
   const chips = [...dialog.querySelectorAll('.examples button')]
+  const custom = examples.length
+  // Each example and the visitor's idea have their own in-memory edits.
+  const plans = [...examples, ''].map(text => ({
+    text, suggestedFor: null, selected: null, edits: new Map()
+  }))
+  let current = 0
   for (const [key, config] of Object.entries(types)) {
     type.add(new Option(config.title, key))
   }
 
+  function rememberEdits() {
+    const plan = plans[current]
+    if (!plan.selected) return
+    plan.edits.set(plan.selected, {
+      checked: [...fieldset.querySelectorAll('input')].map(input => input.checked),
+      answer: answer.value
+    })
+  }
   function showScope() {
+    const plan = plans[current]
+    plan.selected = type.value
+    const saved = plan.edits.get(type.value)
     const config = types[type.value]
     for (const row of fieldset.querySelectorAll('label')) row.remove()
     config.scope.forEach((item, index) => {
       const label = document.createElement('label')
       const checkbox = document.createElement('input')
       checkbox.type = 'checkbox'
-      checkbox.checked = index < 3
+      checkbox.checked = saved ? saved.checked[index] : index < 3
       checkbox.value = item
       label.append(checkbox, item)
       fieldset.append(label)
     })
     question.textContent = config.question
-    answer.value = ''
+    answer.value = saved?.answer || ''
     updateHint()
   }
   function updateHint() {
@@ -41,47 +58,61 @@
       : ''
     hint.hidden = !hint.textContent
   }
-  let lastIdea
+  function selectChip() {
+    chips.forEach((chip, i) => chip.setAttribute('aria-pressed', i === current))
+    byId('clear-idea').textContent = current !== custom && plans[custom].text ? 'Resume draft' : 'Clear'
+  }
   function showSuggestion(scroll) {
-    // Keep edits to the checklist and answer on a repeat click.
-    if (idea.value !== lastIdea) {
-      lastIdea = idea.value
-      type.value = classify(idea.value)
-      showScope()
-    } else {
-      updateHint()
+    const plan = plans[current]
+    if (plan.suggestedFor !== plan.text) {
+      plan.selected = classify(plan.text)
+      plan.suggestedFor = plan.text
     }
+    type.value = plan.selected
     fields.hidden = false
-    chips.forEach((chip, i) => chip.setAttribute('aria-pressed', idea.value === examples[i]))
-    if (scroll) {
-      byId('plan-label').focus({preventScroll:true})
-      if (matchMedia('(max-width: 760px)').matches) {
-        dialog.scrollTop = byId('plan-result').offsetTop - dialog.querySelector('.dialog-head').offsetHeight
-      }
-    }
+    showScope()
+    if (!scroll) return
+    byId('plan-label').focus({preventScroll:true})
+    dialog.scrollTop = byId('plan-result').offsetTop - dialog.querySelector('.dialog-head').offsetHeight
   }
   function invalidate() {
-    idea.setCustomValidity('')
     fields.hidden = true
     hint.hidden = false
     hint.textContent = 'Choose “Suggest a scope” to see a plan for your idea.'
-    chips.forEach(chip => chip.setAttribute('aria-pressed', 'false'))
   }
-  chips.forEach((button, index) => {
-    button.onclick = () => {
-      idea.setCustomValidity('')
-      idea.value = examples[index]
-      showSuggestion(true)
+  function switchIdea(index, scroll) {
+    current = index
+    selectChip()
+    idea.setCustomValidity('')
+    const plan = plans[current]
+    idea.value = plan.text
+    if (index === custom && plan.text !== plan.suggestedFor) {
+      invalidate()
+      idea.focus()
+    } else {
+      showSuggestion(scroll)
     }
+  }
+  chips.forEach((chip, i) => {
+    chip.onclick = () => switchIdea(i, true)
   })
   byId('clear-idea').onclick = () => {
-    idea.value = ''
-    lastIdea = undefined
-    answer.value = ''
-    invalidate()
+    // Clearing an example should never discard a visitor's draft.
+    if (current === custom) {
+      plans[custom] = {text:'', suggestedFor:null, selected:null, edits:new Map()}
+    }
+    switchIdea(custom, false)
     idea.focus()
   }
-  idea.oninput = invalidate
+  idea.oninput = () => {
+    current = custom
+    plans[current].text = idea.value
+    idea.setCustomValidity('')
+    selectChip()
+    invalidate()
+  }
+  answer.oninput = rememberEdits
+  fieldset.onchange = rememberEdits
   ideaForm.onsubmit = event => {
     event.preventDefault()
     if (!idea.value.trim()) {
@@ -112,7 +143,5 @@
     setTimeout(() => URL.revokeObjectURL(url), 30000)
   }
   // A worked example makes the first visit useful without any typing.
-  idea.value = examples[0]
-  showSuggestion(false)
-  if (location.hash === '#planner' && dialog.showModal) dialog.showModal()
+  switchIdea(0, false)
 })()

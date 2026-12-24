@@ -18,6 +18,17 @@ const requests = [
   ['film', 'Our studio needs a short 4K promotional film.'],
   ['both', 'An interactive tour and a video for my property.'],
   ['general', 'Can you help my company with AI?'],
+  ['tour', 'An interactive tour instead of a film'],
+  ['tour', 'A virtual tour and no film'],
+  ['film', 'A video walkthrough and lighting study'],
+  ['both', 'Not only a 3D tour but also a video'],
+  ['both', '3D tour and 4K video'],
+  ['website', 'A website without a chatbot'],
+  ['booking', 'A restaurant website with online booking'],
+  ['library', 'I want an online cookbook for my family'],
+  ['planning', 'Build an AI project planner like yours'],
+  ['summaries', 'Can we make a tool that summarizes PDF files?'],
+  ['general', 'No chatbot'],
   ['general', ''],
   ['general', 'Zucchini muffins']
 ]

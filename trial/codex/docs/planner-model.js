@@ -42,6 +42,7 @@ const ProjectPlanner = (() => {
       title: 'Booking system', service: app,
       samples: [
         'booking website', 'book appointments', 'online reservations',
+        'restaurant website with online booking', 'gym class registration', 'schedule gym sessions',
         'let customers book appointments online', 'reserve time slots at a salon',
         'schedule classes for a fitness studio', 'calendar showing available dates',
         'send appointment reminders to patients', 'hotel reservation platform',
@@ -79,6 +80,29 @@ const ProjectPlanner = (() => {
       scope: ['Design a responsive landing page', 'Showcase services and examples', 'Add a clear inquiry form', 'Create an editable news section'],
       question: 'What should a visitor do after reading the first page?'
     },
+    library: {
+      title: 'Searchable collection', service: app,
+      samples: [
+        'family cookbook', 'recipe book for my family', 'share recipes online',
+        'filter recipes by ingredients', 'personal collection of recipes', 'digital cookbook',
+        'catalog of searchable resources', 'build a shared resource library',
+        'organize a collection by tags', 'save favorites in a personal library',
+        'browse a library by category', 'searchable directory of resources'
+      ],
+      scope: ['Design a page for each item', 'Browse and filter by category', 'Search by name or keyword', 'Save favorites to a profile'],
+      question: 'What information should someone be able to search or filter by?'
+    },
+    planning: {
+      title: 'AI brief builder', service: ai,
+      samples: [
+        'AI project planner', 'create a project brief from ideas', 'turn client requests into a scope',
+        'suggest features from requirements', 'plan my project', 'generate a proposal outline',
+        'client intake questionnaire with recommendations', 'scope recommendations for potential clients',
+        'analyze a client brief', 'draft project specifications', 'requirements planner'
+      ],
+      scope: ['Define project types with examples', 'Match requests to a starting checklist', 'Let clients revise and export the brief', 'Pass approved details to an inquiry form'],
+      question: 'What kinds of projects should the planner recognize?'
+    },
     assistant: {
       title: 'AI knowledge assistant', service: ai,
       samples: [
@@ -110,7 +134,7 @@ const ProjectPlanner = (() => {
     summaries: {
       title: 'AI summarization tool', service: ai,
       samples: [
-        'summarize meeting notes', 'summarize long documents', 'turn meeting transcripts into action items',
+        'summarize PDF files', 'summaries of PDF reports', 'summarize meeting notes', 'summarize long documents', 'turn meeting transcripts into action items',
         'recap important points from calls', 'extract decisions from a conversation',
         'create summaries of articles', 'summarise lengthy emails', 'summarize customer calls',
         'meeting minutes and tasks', 'write a summary of PDF documents',
@@ -171,6 +195,13 @@ const ProjectPlanner = (() => {
   // TF-IDF with binary term frequency, adjacent pairs and a small amount of
   // plural normalization. Unknown words cannot create a match.
   const stop = new Set(('ai automation automate automatically business company application software platform system solution project tool tools web app apps a an and are as at be before build by can could create do for from get have help i in into is it let like make me my need new of on or our please should so some that the their them they this to up us using want we where will with would you your').split(' '))
+  // Ignore simple exclusions only for matching. The draft keeps the original request.
+  function requestedText(text) {
+    return text.toLowerCase().replace(/’/g, "'")
+      .replace(/\bnot (only|just)\b/g, ' ')
+      .replace(/\b(?:no|not|without|don't|doesn't|instead of|rather than|exclude|avoid)\b.*?(?=[,.;!?\n]|\b(?:but|only|just|instead|we need|i want)\b|$)/g, ' ')
+      .replace(/\bsummari[sz](?:es|ed|ing|e)\b/g, 'summarize')
+  }
   function terms(text) {
     const words = (text.toLowerCase().match(/[a-z0-9]+/g) || [])
       .filter(w => !stop.has(w) && w.length > 1)
@@ -178,7 +209,7 @@ const ProjectPlanner = (() => {
     return new Set([...words, ...words.slice(1).map((w, i) => words[i] + ' ' + w)])
   }
   const corpus = Object.entries(types).flatMap(([id, type]) =>
-    (type.samples || []).map(sample => ({id, tokens:terms(sample)})))
+    (type.samples || []).map(sample => ({id, tokens:terms(requestedText(sample))})))
   const counts = new Map()
   for (const row of corpus) {
     for (const term of row.tokens) counts.set(term, (counts.get(term) || 0) + 1)
@@ -197,12 +228,13 @@ const ProjectPlanner = (() => {
   }
   const rows = corpus.map(({id,tokens}) => ({id, features:vector(tokens)}))
 
-  function classify(text) {
+  function classify(request) {
+    const text = requestedText(request)
     const query = vector(terms(text))
     const neighbors = rows.map(({id, features}) => {
       let score = 0
       for (const [term, weight] of features) score += weight * (query.get(term) || 0)
-      return {id, score, features}
+      return {id, score}
     }).filter(row => row.score > 0).sort((a,b) => b.score - a.score)
 
     // Distance-weighted nearest-neighbor vote. Separate uncertainty from a
@@ -213,11 +245,12 @@ const ProjectPlanner = (() => {
     }
     const ranked = [...votes].sort((a,b) => b[1] - a[1])
     let id = ranked[0]?.[0] || 'general'
-    const pair = new Set(ranked.slice(0,2).map(([key]) => key))
-    if (pair.has('tour') && pair.has('film') &&
-        /\b(and|also|plus|both|alongside|as well)\b|[+&]/i.test(text) &&
-        /\b(video|film|movie|flythrough)\b/i.test(text) &&
-        /\b(interactive|virtual|playable|browser|navigate|explore|game|walkthrough)\b/i.test(text)) {
+    // Require two separate deliverables. "A video walkthrough" is just one.
+    const parts = text.split(/\b(?:and|also|plus|alongside|as well)\b|[+&,]/)
+    const tourPart = parts.findIndex(part => /\b(interactive|virtual|playable|browser|navigate|explore|game|walkthrough|tour)\b/.test(part))
+    const filmPart = parts.findIndex(part => /\b(video|film|movie|flythrough)\b/.test(part))
+    if (votes.has('tour') && votes.has('film') && tourPart >= 0 && filmPart >= 0 &&
+        (tourPart !== filmPart || parts.some((part, i) => i !== filmPart && /\b(walkthrough|tour)\b/.test(part)))) {
       id = 'both'
     } else if (!neighbors.length || neighbors[0].score < .19 ||
         (ranked[1] && ranked[1][1] > .78 * ranked[0][1]) ||
