@@ -9,6 +9,14 @@ A full-fledged personal portfolio website built with **React + Vite + Tailwind C
 - Responsive dark theme with mobile navigation
 - Static build output — hostable on any static host
 
+## Prerequisites
+
+- **Node.js 18+** and **npm** — to run and build the site.
+- **Junie** ([jetbrains.com/junie](https://www.jetbrains.com/junie/)) — optional, but recommended if you want an AI agent to continue work on this repo. Set it up first:
+  1. Install the **Junie** plugin from the JetBrains Marketplace (or use the Junie CLI per the official docs).
+  2. Sign in with your JetBrains ID / AI service account.
+  3. Open this project and start a task from Junie — it follows the guidelines in `.junie/` and the conventions documented below.
+
 ## Getting Started
 
 ```bash
