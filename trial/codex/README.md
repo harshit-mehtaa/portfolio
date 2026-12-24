@@ -26,6 +26,12 @@ The public address and LinkedIn link come from the [GitHub profile](https://gith
 3. Add a unique project article and dialog in docs/index.html. Match the article link’s data-dialog to the dialog ID. Give the link an ordinary file or web URL as a fallback.
 4. For a project-specific inquiry, set data-service on its contact link to one of the exact service options in the form. Test the link on a phone and desktop.
 
+## Cookbook
+
+[Open Cookbook](https://mycooklog.vercel.app/) to search by ingredient or browse categories. On the [Classic Pancakes](https://mycooklog.vercel.app/recipes/classic-pancakes) page, choose 2× to change four servings to eight, switch units or select Cook for step-by-step instructions. These actions work without signing in.
+
+The app uses Next.js, Prisma, PostgreSQL and Auth.js. The portfolio links to the public deployment and shows a capture of [the breakfast filter](https://mycooklog.vercel.app/?category=Breakfast) in `docs/screens/cookbook.jpg`.
+
 ## Family Finance Tracker
 
 The five images in docs/screens are captures from the [actual React frontend](https://github.com/harshit-mehtaa/expense-tracker/tree/b0e7aa4ccb3c4c37744a1c3b8d38fdd9c1da0b1a/frontend) with fictional API responses. The product tour runs locally using these images. It needs neither the app’s backend nor access to anyone’s accounts. Edit the screen order and copy in docs/portfolio.js.

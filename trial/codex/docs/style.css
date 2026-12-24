@@ -73,6 +73,9 @@ p {font-size:clamp(17px,1.32vw,20px);letter-spacing:-.019em;line-height:1.49;col
 .project {display:flex;flex-direction:column;height:100%;align-items:start}
 .cover {width:100%;aspect-ratio:1.72;position:relative;overflow:hidden;border-radius:18px;isolation:isolate}
 .dashboard {background:linear-gradient(122deg,#ffc08d,#ff7943)}
+.cookbook {background:linear-gradient(135deg,#dfedc4,#8fba94)}
+.cookbook img {position:absolute;top:12%;left:5%;width:90%;border-radius:9px;box-shadow:0 8px 22px #293e2c33;transition:transform .35s}
+.cookbook small::before,.plan-cover small::before {content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#91e8bb;margin-right:6px}
 .desktop,.mobile,.cover small {position:absolute}
 .desktop,.mobile {border-radius:12px;box-shadow:0 12px 35px #44230a40;transition:transform .35s}
 .desktop {width:84%;top:10%;left:5%;border:4px solid #343333}
@@ -220,23 +223,25 @@ dialog .actions {margin-top:16px}
   .project p {font-size:16px;margin-bottom:7px}
 }
 
-/* Three project covers, including the local planner */
+/* Project gallery */
 @media(min-width:761px){
-  .projects {grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.9vw,32px)}
-  .project h3 {font-size:clamp(21px,1.94vw,30px);line-height:1.08}
-  .project p {font-size:clamp(16px,1.2vw,18px)}
+  .projects {grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+  .project h3 {font-size:clamp(23px,2.3vw,30px);line-height:1.08}
+  .project p {font-size:clamp(16px,1.18vw,18px)}
   .project .cover {aspect-ratio:1.46}
   .dashboard .desktop {width:90%;left:4%;top:11%;border-width:3px}
   .dashboard .mobile {width:23%;right:4%;top:20%;border-radius:13px;border-width:3px}
 }
-@media(min-width:991px) and (max-height:810px){
-  .project .cover {aspect-ratio:1.62}
-}
-@media(min-width:761px) and (max-width:990px){
-  .project .cover {aspect-ratio:1.21}
-  .dashboard .desktop {top:15%}
-  .dashboard .mobile {top:27%}
+@media(min-width:1100px){
+  .projects {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.45vw,24px)}
+  .project h3 {font-size:clamp(21px,1.68vw,25px);letter-spacing:-.04em;margin-top:18px}
+  .project .cover {aspect-ratio:1.28}
+  .dashboard .desktop {top:14%}
+  .dashboard .mobile {top:25%}
   .project .cover small {font-size:9px;left:7px;bottom:7px}
+}
+@media(min-width:1100px) and (max-height:810px){
+  .project .cover {aspect-ratio:1.43}
 }
 .plan-cover {
   container-type:inline-size;
@@ -255,14 +260,10 @@ dialog .actions {margin-top:16px}
 .sample-result strong::before {content:'✦';color:#7152c2;margin-right:1.5cqw}
 .sample-result div::before {content:'✓';margin-right:1.9cqw;color:#7152c2;font-weight:bold}
 .project:hover .sample-result {transform:translateY(-4px)}
-.plan-cover small {left:auto;right:12px}
-.plan-cover small::before {content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#91e8bb;margin-right:6px}
+.project .plan-cover small {left:auto;right:10px}
 @media(max-width:760px){
   .plan-cover {aspect-ratio:1.5}
   .hero a[data-dialog] {display:inline-flex;font-size:14px;margin-top:10px}
-}
-@media(max-width:990px){
-  .plan-cover small {right:9px;left:auto!important}
 }
 .planning {display:grid;grid-template-columns:46% 54%}
 .planning>*,#idea-form {padding:clamp(18px,2.6vw,36px);min-width:0}
