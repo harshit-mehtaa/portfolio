@@ -2,10 +2,7 @@
   "version": 1,
   "person": {
     "name": "Harshit Mehta",
-    "jobTitle": "AI-Focused Full-Stack Developer",
-    "sameAs": [
-      "https://www.linkedin.com/in/harshit-mehtaa"
-    ]
+    "jobTitle": "AI-Focused Full-Stack Developer"
   },
   "services": [
     "Web apps & dashboards",

@@ -23,4 +23,3 @@ Open the planner in a browser with JavaScript. Choose My idea, enter up to 400 c
 ## Contact
 
 - [Project inquiry](index.html#contact): Choose a service, describe the project and optionally add a target date. Copy brief copies locally. Open email draft opens the visitor’s mail app for review. The website does not send inquiries.
-- [LinkedIn](https://www.linkedin.com/in/harshit-mehtaa)

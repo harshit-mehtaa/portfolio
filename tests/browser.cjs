@@ -160,7 +160,7 @@ async function main() {
     const plain = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:640}})
     await plain.goto(site)
     assert.equal(await plain.isVisible('#ai'), false)
-    assert.equal(await plain.isVisible('#contact .links a'), true)
+    assert.match(await plain.innerText('#contact'), /Enable JavaScript/)
     assert.equal(await plain.locator('a[href^="mailto:"]').count(), 0)
     assert.match(await plain.title(), /Harshit Mehta/)
     assert.equal(await plain.isVisible('nav'), true)

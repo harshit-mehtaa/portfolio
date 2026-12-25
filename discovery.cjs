@@ -5,7 +5,7 @@ const write=(name,data)=>fs.writeFileSync(file(name),data)
 let page=fs.readFileSync(file('index.html'),'utf8').replace(/  <!-- discovery -->[\s\S]*?  <!-- end discovery -->\n/,'')
 const film=page.match(/<video [^>]*src="([^"]+)"/)[1]
 const quality=film.endsWith('film-4k.mp4')?'4K':'720p preview of the 4K film'
-const person={name:'Harshit Mehta',jobTitle:'AI-Focused Full-Stack Developer',sameAs:[page.match(/href="(https:\/\/www.linkedin.com[^"]+)"/)[1]]}
+const person={name:'Harshit Mehta',jobTitle:'AI-Focused Full-Stack Developer'}
 const services=Array.from(page.matchAll(/<h4>(.*?) <span/g),m=>m[1].replace('&amp;','&'))
 const projects=[
  ['AI Project Planner','index.html#planner','Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser.'],
@@ -40,5 +40,5 @@ write('llms.txt',[
  'Open the planner in a browser with JavaScript. Choose My idea, enter up to 400 characters in English and select Suggest a scope. Review the project type and checklist. Download the brief or choose Use in inquiry.','',
  '## Contact','',
  '- [Project inquiry](index.html#contact): Choose a service, describe the project and optionally add a target date. Copy brief copies locally. Open email draft opens the visitor’s mail app for review. The website does not send inquiries.',
- '- [LinkedIn]('+person.sameAs[0]+')',''
+ ''
 ].join('\n'))

@@ -262,14 +262,14 @@ form.onsubmit = async event => {
   try {
     await navigator.clipboard.writeText(brief)
     if (version !== copyVersion) return
-    feedback.textContent = 'Brief copied. Paste it into a LinkedIn message.'
+    feedback.textContent = 'Brief copied. Paste it into your message.'
   } catch {
     if (version !== copyVersion) return
     fallback.hidden = false
     fallback.value = brief
     fallback.focus()
     fallback.select()
-    feedback.textContent = 'Copy the selected text below into a LinkedIn message.'
+    feedback.textContent = 'Copy the selected text below into your message.'
   }
 }
 updateExample()
@@ -289,6 +289,6 @@ byId('email-me').onclick = () => openInquiry(false)
 byId('send-brief').onclick = () => {
   if (!validate()) return
   resetFeedback()
-  feedback.textContent = 'If your email app doesn’t open, copy your brief and message me on LinkedIn.'
+  feedback.textContent = 'If your email app doesn’t open, use Copy brief to save the text.'
   openInquiry(true)
 }

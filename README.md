@@ -19,7 +19,7 @@ The header selector defaults to System and follows the device’s color scheme a
 
 ## Contact and project inquiries
 
-Visitors can open an email draft or copy a brief for LinkedIn. The recipient is visible in the mail app and client code. The form does not send or store their information.
+Visitors can open an email draft or copy a brief. The recipient is visible in the mail app and client code. The form does not send or store their information.
 
 ## Adding work
 

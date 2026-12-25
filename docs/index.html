@@ -32,7 +32,7 @@
   <!-- discovery -->
   <link rel="alternate" type="application/json" href="portfolio.json" title="Portfolio catalog">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Portfolio guide">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Harshit Mehta | Portfolio","mainEntity":{"@type":"Person","name":"Harshit Mehta","jobTitle":"AI-Focused Full-Stack Developer","sameAs":["https://www.linkedin.com/in/harshit-mehtaa"],"knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"hasPart":[{"@type":"CreativeWork","name":"AI Project Planner","url":"index.html#planner","description":"Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."},{"@type":"CreativeWork","name":"Cookbook","url":"https://mycooklog.vercel.app/","description":"Find recipes, adjust servings and follow cooking steps."},{"@type":"CreativeWork","name":"Family Finance Tracker","url":"https://expense-tracker-nine-navy-20.vercel.app/","description":"Explore fictional household finances in a read-only demo as an admin or a member."},{"@type":"CreativeWork","name":"Realistic Interactive 3D Walkthrough","url":"walkthrough/index.html","description":"Explore Willow Heights in Design Views or walk through the model using WebGL 2."},{"@type":"VideoObject","name":"4K Ray-Traced Walkthrough Video","url":"index.html#house","description":"Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.","contentUrl":"walkthrough/tour.mp4","thumbnailUrl":"walkthrough/preview.jpg","duration":"PT5M13S"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Harshit Mehta | Portfolio","mainEntity":{"@type":"Person","name":"Harshit Mehta","jobTitle":"AI-Focused Full-Stack Developer","knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"hasPart":[{"@type":"CreativeWork","name":"AI Project Planner","url":"index.html#planner","description":"Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."},{"@type":"CreativeWork","name":"Cookbook","url":"https://mycooklog.vercel.app/","description":"Find recipes, adjust servings and follow cooking steps."},{"@type":"CreativeWork","name":"Family Finance Tracker","url":"https://expense-tracker-nine-navy-20.vercel.app/","description":"Explore fictional household finances in a read-only demo as an admin or a member."},{"@type":"CreativeWork","name":"Realistic Interactive 3D Walkthrough","url":"walkthrough/index.html","description":"Explore Willow Heights in Design Views or walk through the model using WebGL 2."},{"@type":"VideoObject","name":"4K Ray-Traced Walkthrough Video","url":"index.html#house","description":"Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.","contentUrl":"walkthrough/tour.mp4","thumbnailUrl":"walkthrough/preview.jpg","duration":"PT5M13S"}]}</script>
   <!-- end discovery -->
 </head>
 <body id="top">
@@ -177,7 +177,6 @@
         <h3>Harshit Mehta</h3>
         <p>I’m a full-stack developer based in India with a background in Python and Java. I work with React and TypeScript on the front end and Express and PostgreSQL on the back end.</p>
         <p>I like building tools that help people make decisions. My AI project planner turns a rough idea into a checklist of features. My interactive 3D walkthroughs let homeowners explore a floor plan and see how daylight changes a room before construction is finished.</p>
-        <div class="links"><a href="https://www.linkedin.com/in/harshit-mehtaa">LinkedIn <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
@@ -187,8 +186,8 @@
         <h3>What are you<br> working on?</h3>
         <p>A few lines are enough. Who’s going to use it? What do they do today, and what would you like to change?</p>
         <div class="links">
+          <noscript>Enable JavaScript to open an email draft.</noscript>
           <button type="button" class="text-link" id="email-me" hidden>Email me ↗</button>
-          <a href="https://www.linkedin.com/in/harshit-mehtaa">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <form hidden id="brief" aria-label="Project inquiry">
@@ -208,9 +207,8 @@
         <div class="actions">
           <button class="button" type="button" id="send-brief">Open email draft ↗</button>
           <button class="text-link" type="submit" id="copy">Copy brief</button>
-          <a class="text-link" href="https://www.linkedin.com/in/harshit-mehtaa" target="_blank" rel="noopener">Open LinkedIn ↗</a>
         </div>
-        <p id="status" role="status">Review your brief in your email app before sending, or copy it for LinkedIn.</p>
+        <p id="status" role="status">Review your draft in your email app before sending. You can also copy the brief.</p>
         <textarea id="fallback" hidden readonly aria-label="Project brief to copy" rows="5"></textarea>
       </form>
     </section>
