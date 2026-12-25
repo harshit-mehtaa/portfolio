@@ -13,7 +13,7 @@
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
     } catch { /* Storage may be disabled. */ }
   </script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=cycle">
   <noscript>
     <style>
       #intro, .hero a[data-dialog="planner"], #ai {display:none}
@@ -26,7 +26,7 @@
   </noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='orangered'/%3E%3C/svg%3E">
   <script defer src="knot.js"></script>
-  <script defer src="portfolio.js"></script>
+  <script defer src="portfolio.js?v=cycle"></script>
   <script defer src="planner-model.js"></script>
   <script defer src="planner.js"></script>
   <!-- discovery -->
@@ -48,18 +48,13 @@
       </button>
       <nav id="navigation" aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a></nav>
       <div class="header-actions">
-        <label class="theme" hidden title="Choose a theme">
+        <button id="theme" class="theme" type="button" hidden aria-label="Switch color theme">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <g class="system"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></g>
             <g class="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
             <path class="dark" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z"/>
           </svg>
-          <select id="theme" aria-label="Color theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
+        </button>
         <a class="button" href="#contact">Start a project <span aria-hidden="true">↓</span></a>
       </div>
     </div>

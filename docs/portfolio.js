@@ -37,17 +37,20 @@ document.addEventListener('keydown', event => {
 matchMedia('(max-width: 760px)').addEventListener('change', closeMenu)
 
 const theme = byId('theme')
+const nextTheme = {system:'light', light:'dark', dark:'system'}
+const themeNames = {system:'System', light:'Light', dark:'Dark'}
 function setTheme(preference) {
   const root = document.documentElement
   if (preference === 'light' || preference === 'dark') root.dataset.theme = preference
   else delete root.dataset.theme
   theme.value = root.dataset.theme || 'system'
-  theme.parentElement.title = 'Theme: ' + theme.selectedOptions[0].text
+  theme.title = 'Theme: ' + themeNames[theme.value] + '. Switch to ' + themeNames[nextTheme[theme.value]]
+  theme.setAttribute('aria-label', theme.title)
 }
 setTheme(document.documentElement.dataset.theme)
-theme.parentElement.hidden = false
-theme.addEventListener('change', () => {
-  setTheme(theme.value)
+theme.hidden = false
+theme.addEventListener('click', () => {
+  setTheme(nextTheme[theme.value])
   try {
     if (theme.value === 'system') localStorage.removeItem('portfolio.theme')
     else localStorage.setItem('portfolio.theme', theme.value)

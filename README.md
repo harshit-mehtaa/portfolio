@@ -15,7 +15,7 @@ Open the first project or use `index.html#planner` to launch the demo directly. 
 
 ## Appearance
 
-The header selector defaults to System and follows the device’s color scheme as it changes. Choosing Light or Dark saves the preference in this browser under `portfolio.theme`. Choosing System clears it. If storage is unavailable, manual changes last for the current page. The original project screenshots retain their colors in either theme.
+Each click on the header button cycles through System → Light → Dark → System. The default is System and follows the device’s color scheme as it changes. Choosing Light or Dark saves the preference in this browser under `portfolio.theme`. Choosing System clears it. If storage is unavailable, manual changes last for the current page. The original project screenshots retain their colors in either theme.
 
 ## Contact and project inquiries
 
