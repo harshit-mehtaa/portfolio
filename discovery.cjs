@@ -14,6 +14,8 @@ const projects=[
  ['Realistic Interactive 3D Walkthrough','walkthrough/index.html','Explore Willow Heights in Design Views or walk through the model using WebGL 2.'],
  ['4K Ray-Traced Walkthrough Video','index.html#house','Watch the silent Willow Heights film. This edition includes the '+quality+'.']
 ].map(([name,url,description])=>({name,url,description}))
+projects[1].tour='index.html#cook-tour'
+projects[1].screenshots=['cookbook','cook-recipe','cook-scale','cook-units','cook-phone'].map(n=>'screens/'+n+'.jpg')
 projects[2].tour='index.html#tour'
 projects[2].screenshots=['overview','import','transactions','budgets','mobile'].map(n=>'screens/'+n+'.png')
 projects[4].video={url:film,quality,duration:'PT5M13S',poster:'walkthrough/preview.jpg'}
@@ -31,6 +33,7 @@ write('llms.txt',[
  '# Harshit Mehta','', '> '+person.jobTitle+'. '+services.join(', ')+'.','',
  '## Portfolio','', '- [Structured catalog](portfolio.json): Project links, media and browser controls. Resolve relative paths from this file.',
  '- [Services](index.html#services)', '- [About](index.html#about)',...projects.map(p=>'- ['+p.name+']('+p.url+'): '+p.description),
+ '- [Cookbook screenshot tour](index.html#cook-tour)',
  '- [Family Finance Tracker screenshot tour](index.html#tour)',
  '- [Film file]('+film+'): '+quality+', 5 min 13 sec.','',
  '## Plan a project','',

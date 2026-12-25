@@ -109,6 +109,17 @@ async function review(browser, width, height) {
   await page.waitForFunction(() => document.activeElement === document.querySelector('#ai a'))
 
   assert.equal(await page.getAttribute('#finance .architecture-links a','href'),'https://expense-tracker-nine-navy-20.vercel.app/')
+  await page.click('#cookbook [data-dialog]')
+  await visible('#cook-tour')
+  await fits('#cook-tour')
+  for (let i=1; i<=5; i++) {
+    await page.locator('#cook-screen').evaluate(el => el.decode())
+    assert.equal(await page.innerText('#cook-count'), i + ' / 5')
+    assert.equal(await page.getAttribute('#cook-full','href'), await page.getAttribute('#cook-screen','src'))
+    await page.keyboard.press('ArrowRight')
+  }
+  await page.keyboard.press('Escape')
+  await hidden('#cook-tour')
   await fits('#finance')
   await page.focus('#finance [data-dialog]')
   await page.keyboard.press('Enter')

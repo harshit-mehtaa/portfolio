@@ -12,6 +12,7 @@
 - [Family Finance Tracker](https://expense-tracker-nine-navy-20.vercel.app/): Explore fictional household finances in a read-only demo as an admin or a member.
 - [Realistic Interactive 3D Walkthrough](walkthrough/index.html): Explore Willow Heights in Design Views or walk through the model using WebGL 2.
 - [4K Ray-Traced Walkthrough Video](index.html#house): Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.
+- [Cookbook screenshot tour](index.html#cook-tour)
 - [Family Finance Tracker screenshot tour](index.html#tour)
 - [Film file](walkthrough/tour.mp4): 720p preview of the 4K film, 5 min 13 sec.
 

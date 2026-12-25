@@ -30,6 +30,8 @@ Visitors can open an email draft or copy a brief for LinkedIn. The recipient is 
 
 ## Cookbook
 
+Open [the screenshot tour](docs/index.html#cook-tour) to explore breakfast, servings, unit conversion and the mobile layout offline.
+
 [Open Cookbook](https://mycooklog.vercel.app/) to search by ingredient or browse categories. On the [Classic Pancakes](https://mycooklog.vercel.app/recipes/classic-pancakes) page, choose 2× to change four servings to eight, switch units or select Cook for step-by-step instructions. These actions work without signing in.
 
 The app uses Next.js, Prisma, PostgreSQL and Auth.js. The portfolio links to the public deployment and shows a capture of [the breakfast filter](https://mycooklog.vercel.app/?category=Breakfast) in `docs/screens/cookbook.jpg`.

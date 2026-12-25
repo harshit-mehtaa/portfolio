@@ -96,15 +96,18 @@
           </a>
         </article>
         <article id="cookbook">
-          <a class="project" href="https://mycooklog.vercel.app/" target="_blank" rel="noopener">
-            <div class="cover cookbook">
+          <div class="project">
+            <a class="cover cookbook" href="https://mycooklog.vercel.app/" target="_blank" rel="noopener">
               <img src="screens/cookbook.jpg" width="1325" height="905" alt="Cookbook filtered to breakfast recipes, with overnight oats and avocado toast">
               <small>Live app</small>
-            </div>
+            </a>
             <h3>Cookbook</h3>
             <p>My personal recipe book. Open the pancake recipe, double the servings and watch the ingredient amounts change.</p>
-            <strong class="text-link">Open Cookbook <span aria-hidden="true">↗</span><span class="sr-only"> (opens a new tab)</span></strong>
-          </a>
+            <div class="architecture-links">
+              <a href="https://mycooklog.vercel.app/" target="_blank" rel="noopener">Open Cookbook <span aria-hidden="true">↗</span></a>
+              <a href="screens/cookbook.jpg" data-dialog="cook-tour">View screenshot tour <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </article>
         <article id="finance">
           <div class="project">
@@ -254,6 +257,32 @@
           </div>
         </div>
       </section>
+    </div>
+  </dialog>
+
+  <dialog id="cook-tour" aria-labelledby="cook-tour-title">
+    <div class="dialog-head"><h2 id="cook-tour-title">Cookbook</h2><button type="button" class="close" aria-label="Close app tour">×</button></div>
+    <div class="tour-content">
+      <div class="slides" role="group" aria-label="Choose an app screen"></div>
+      <div class="viewer">
+        <a id="cook-full" href="screens/cookbook.jpg" target="_blank" rel="noopener" title="Open full-size screenshot in a new tab">
+          <img id="cook-screen" src="screens/cookbook.jpg" alt="Cookbook breakfast recipes">
+        </a>
+      </div>
+      <div class="controls">
+        <button type="button" id="cook-prev" aria-label="Previous screen">←</button>
+        <small id="cook-count"></small>
+        <button type="button" id="cook-next" aria-label="Next screen">→</button>
+        <a class="enlarge" href="screens/cookbook.jpg" target="_blank" rel="noopener">Full size <span aria-hidden="true">↗</span><span class="sr-only"> (opens a new tab)</span></a>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <h3 id="cook-step">Find a breakfast recipe</h3>
+        <p id="cook-caption"></p>
+      </div>
+      <p class="note">Screenshots from the live Cookbook app.</p>
+      <div class="actions">
+        <a class="button" href="https://mycooklog.vercel.app/recipes/classic-pancakes" target="_blank" rel="noopener">Open Classic Pancakes ↗</a>
+      </div>
     </div>
   </dialog>
 

@@ -57,40 +57,55 @@ window.addEventListener('storage', event => {
   if (event.key === 'portfolio.theme' || event.key === null) setTheme(event.newValue)
 })
 
-const tour = byId('tour')
-const screenButtons = screens.map(([, label], index) => {
-  const tab = document.createElement('button')
-  tab.type = 'button'
-  tab.textContent = label
-  tab.onclick = () => showScreen(index)
-  tour.querySelector('.slides').append(tab)
-  return tab
-})
-let current = 0
-function showScreen(index) {
-  current = (index + screens.length) % screens.length
-  const [file, label, title, caption] = screens[current]
-  screenButtons.forEach((tab, i) => tab.setAttribute('aria-pressed', i === current))
-  const src = 'screens/' + file + '.png'
-  byId('screen').src = src
-  byId('screen').alt = label + ' screenshot with sample data. Open full size in a new tab.'
-  byId('screen').classList.toggle('portrait', file === 'mobile')
-  byId('full').href = src
-  tour.querySelector('.enlarge').href = src
-  byId('count').textContent = (current + 1) + ' / ' + screens.length
-  byId('step').textContent = title
-  byId('caption').textContent = caption
-}
-byId('prev').onclick = () => showScreen(current - 1)
-byId('next').onclick = () => showScreen(current + 1)
-tour.addEventListener('keydown', event => {
-  if (event.altKey || event.metaKey || event.ctrlKey) return
-  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-    event.preventDefault()
-    showScreen(current + (event.key === 'ArrowRight' ? 1 : -1))
-    if (screenButtons.includes(document.activeElement)) screenButtons[current].focus()
+const recipes = [
+  ['cookbook', 'Browse', 'Find a breakfast recipe', 'Filter the collection by Breakfast to compare pancakes, overnight oats and more.'],
+  ['cook-recipe', 'Recipe', 'Classic Pancakes for four', 'Check the timing before you start. These pancakes take 10 minutes to prepare and 15 minutes to cook.'],
+  ['cook-scale', 'Servings', 'Double the batch', 'Choosing 2× changes four servings to eight. The ingredient list updates from one egg to two, and doubles the flour and milk.'],
+  ['cook-units', 'Units', 'Switch to cups and spoons', 'With eight servings still selected, Imperial shows 3 cups of flour and 2½ cups of milk.'],
+  ['cook-phone', 'Mobile', 'Take the recipe into the kitchen', 'On a phone, the serving controls and ingredient list stack vertically so you can check quantities as you cook.']
+]
+
+function setupTour(tour, screens, prefix, extension) {
+  const part = id => byId(prefix + id)
+  const screenButtons = screens.map(([, label], index) => {
+    const tab = document.createElement('button')
+    tab.type = 'button'
+    tab.textContent = label
+    tab.onclick = () => showScreen(index)
+    tour.querySelector('.slides').append(tab)
+    return tab
+  })
+  let current = 0
+  function showScreen(index) {
+    current = (index + screens.length) % screens.length
+    const [file, label, title, caption] = screens[current]
+    screenButtons.forEach((tab, i) => tab.setAttribute('aria-pressed', i === current))
+    const src = 'screens/' + file + extension
+    part('screen').src = src
+    part('screen').alt = title + '. Open full size in a new tab.'
+    part('screen').classList.toggle('portrait', file === 'mobile' || file === 'cook-phone')
+    part('full').href = src
+    tour.querySelector('.enlarge').href = src
+    part('count').textContent = (current + 1) + ' / ' + screens.length
+    part('step').textContent = title
+    part('caption').textContent = caption
   }
-})
+  part('prev').onclick = () => showScreen(current - 1)
+  part('next').onclick = () => showScreen(current + 1)
+  tour.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault()
+      showScreen(current + (event.key === 'ArrowRight' ? 1 : -1))
+      if (screenButtons.includes(document.activeElement)) screenButtons[current].focus()
+    }
+  })
+  return () => showScreen(0)
+}
+const tours = new Map([
+  [byId('tour'), setupTour(byId('tour'), screens, '', '.png')],
+  [byId('cook-tour'), setupTour(byId('cook-tour'), recipes, 'cook-', '.jpg')]
+])
 
 // Dialog fragments are shareable and participate in Back/Forward navigation.
 function ordinaryClick(event) {
@@ -114,7 +129,7 @@ function syncDialog() {
   if (!target?.matches('dialog') || !target.showModal || target.open) return
   const trigger = triggers[history.state?.opener]
   if (trigger) returnTo = {trigger, y:window.scrollY}
-  if (target === tour) showScreen(0)
+  tours.get(target)?.()
   target.showModal()
   target.scrollTop = 0
 }

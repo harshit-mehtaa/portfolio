@@ -22,7 +22,15 @@
     {
       "name": "Cookbook",
       "url": "https://mycooklog.vercel.app/",
-      "description": "Find recipes, adjust servings and follow cooking steps."
+      "description": "Find recipes, adjust servings and follow cooking steps.",
+      "tour": "index.html#cook-tour",
+      "screenshots": [
+        "screens/cookbook.jpg",
+        "screens/cook-recipe.jpg",
+        "screens/cook-scale.jpg",
+        "screens/cook-units.jpg",
+        "screens/cook-phone.jpg"
+      ]
     },
     {
       "name": "Family Finance Tracker",
