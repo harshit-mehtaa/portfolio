@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "person": {
+    "name": "Harshit Mehta",
+    "jobTitle": "AI-Focused Full-Stack Developer",
+    "sameAs": [
+      "https://www.linkedin.com/in/harshit-mehtaa"
+    ]
+  },
+  "services": [
+    "Web apps & dashboards",
+    "Interactive 3D walkthroughs",
+    "4K architectural films",
+    "AI tools & automation"
+  ],
+  "projects": [
+    {
+      "name": "AI Project Planner",
+      "url": "index.html#planner",
+      "description": "Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."
+    },
+    {
+      "name": "Cookbook",
+      "url": "https://mycooklog.vercel.app/",
+      "description": "Find recipes, adjust servings and follow cooking steps."
+    },
+    {
+      "name": "Family Finance Tracker",
+      "url": "index.html#tour",
+      "description": "Explore spending, budgets and transactions in a screenshot tour with fictional household data.",
+      "screenshots": [
+        "screens/overview.png",
+        "screens/import.png",
+        "screens/transactions.png",
+        "screens/budgets.png",
+        "screens/mobile.png"
+      ]
+    },
+    {
+      "name": "Realistic Interactive 3D Walkthrough",
+      "url": "walkthrough/index.html",
+      "description": "Explore Willow Heights in Design Views or walk through the model using WebGL 2."
+    },
+    {
+      "name": "4K Ray-Traced Walkthrough Video",
+      "url": "index.html#house",
+      "description": "Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.",
+      "video": {
+        "url": "walkthrough/tour.mp4",
+        "quality": "720p preview of the 4K film",
+        "duration": "PT5M13S",
+        "poster": "walkthrough/preview.jpg"
+      }
+    }
+  ],
+  "actions": {
+    "planner": {
+      "url": "index.html#planner",
+      "customIdea": "#own-idea",
+      "input": "#idea",
+      "maxLength": 400,
+      "submit": "#idea-form button[type=submit]",
+      "result": "#plan-result",
+      "review": "#plan-type",
+      "download": "#save-plan",
+      "useInInquiry": "#use-plan"
+    },
+    "inquiry": {
+      "url": "index.html#contact",
+      "service": {
+        "selector": "#service",
+        "options": [
+          "Let’s discuss",
+          "Web app or dashboard",
+          "Interactive 3D walkthrough",
+          "4K architectural film",
+          "Walkthrough and film",
+          "AI tool or automation"
+        ]
+      },
+      "description": {
+        "selector": "#goal",
+        "maxLength": 1200,
+        "required": true
+      },
+      "targetDate": {
+        "selector": "#timeline",
+        "maxLength": 70,
+        "required": false
+      },
+      "copy": "#copy",
+      "openDraft": "#send-brief",
+      "sendsAutomatically": false
+    }
+  }
+}

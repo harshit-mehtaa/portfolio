@@ -1,0 +1,24 @@
+# Harshit Mehta
+
+> AI-Focused Full-Stack Developer. Web apps & dashboards, Interactive 3D walkthroughs, 4K architectural films, AI tools & automation.
+
+## Portfolio
+
+- [Structured catalog](portfolio.json): Project links, media and browser controls. Resolve relative paths from this file.
+- [Services](index.html#services)
+- [About](index.html#about)
+- [AI Project Planner](index.html#planner): Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser.
+- [Cookbook](https://mycooklog.vercel.app/): Find recipes, adjust servings and follow cooking steps.
+- [Family Finance Tracker](index.html#tour): Explore spending, budgets and transactions in a screenshot tour with fictional household data.
+- [Realistic Interactive 3D Walkthrough](walkthrough/index.html): Explore Willow Heights in Design Views or walk through the model using WebGL 2.
+- [4K Ray-Traced Walkthrough Video](index.html#house): Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.
+- [Film file](walkthrough/tour.mp4): 720p preview of the 4K film, 5 min 13 sec.
+
+## Plan a project
+
+Open the planner in a browser with JavaScript. Choose My idea, enter up to 400 characters in English and select Suggest a scope. Review the project type and checklist. Download the brief or choose Use in inquiry.
+
+## Contact
+
+- [Project inquiry](index.html#contact): Choose a service, describe the project and optionally add a target date. Copy brief copies locally. Open email draft opens the visitor’s mail app for review. The website does not send inquiries.
+- [LinkedIn](https://www.linkedin.com/in/harshit-mehtaa)

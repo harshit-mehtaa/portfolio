@@ -1,0 +1,279 @@
+// The gallery uses real product captures, with synthetic figures throughout.
+const screens = [
+  ['overview', 'Dashboard', 'See the household’s finances in one place',
+    'The dashboard combines bank balances, deposits and investments. In this sample household, the family has ₹26,600 left in its monthly budget.'],
+  ['import', 'Import', 'Bring in a bank statement',
+    'The import screen accepts statements from five Indian banks. Family members can review transactions and check for duplicates before saving.'],
+  ['transactions', 'Transactions', 'Separate spending from money moved',
+    'Here, ₹15,000 went to transfers and investments. Keeping that separate leaves ₹52,900 in spending. The daily chart helps the family find the transactions behind a spike.'],
+  ['budgets', 'Budgets', 'Check the month-end forecast',
+    'At the current pace, the family is projected to spend ₹78,090 of its ₹79,500 budget. That leaves a buffer of ₹1,410.'],
+  ['mobile', 'Mobile', 'Check balances on a phone',
+    'On a phone, the dashboard stacks the balances in one column. The button to add a purchase stays within reach at the bottom.']
+]
+
+const byId = id => document.getElementById(id)
+const menu = document.querySelector('.menu')
+const navigation = byId('navigation')
+menu.hidden = false
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false')
+}
+menu.onclick = () => {
+  menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true')
+}
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) closeMenu()
+})
+document.addEventListener('focusin', event => {
+  if (!menu.contains(event.target) && !navigation.contains(event.target)) closeMenu()
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu()
+    menu.focus()
+  }
+})
+matchMedia('(max-width: 760px)').addEventListener('change', closeMenu)
+
+const theme = byId('theme')
+function setTheme(preference) {
+  const root = document.documentElement
+  if (preference === 'light' || preference === 'dark') root.dataset.theme = preference
+  else delete root.dataset.theme
+  theme.value = root.dataset.theme || 'system'
+  theme.parentElement.title = 'Theme: ' + theme.selectedOptions[0].text
+}
+setTheme(document.documentElement.dataset.theme)
+theme.parentElement.hidden = false
+theme.addEventListener('change', () => {
+  setTheme(theme.value)
+  try {
+    if (theme.value === 'system') localStorage.removeItem('portfolio.theme')
+    else localStorage.setItem('portfolio.theme', theme.value)
+  } catch { /* The selection still works for this page. */ }
+})
+window.addEventListener('storage', event => {
+  if (event.key === 'portfolio.theme' || event.key === null) setTheme(event.newValue)
+})
+
+const tour = byId('tour')
+const screenButtons = screens.map(([, label], index) => {
+  const tab = document.createElement('button')
+  tab.type = 'button'
+  tab.textContent = label
+  tab.onclick = () => showScreen(index)
+  tour.querySelector('.slides').append(tab)
+  return tab
+})
+let current = 0
+function showScreen(index) {
+  current = (index + screens.length) % screens.length
+  const [file, label, title, caption] = screens[current]
+  screenButtons.forEach((tab, i) => tab.setAttribute('aria-pressed', i === current))
+  const src = 'screens/' + file + '.png'
+  byId('screen').src = src
+  byId('screen').alt = label + ' screenshot with sample data. Open full size in a new tab.'
+  byId('screen').classList.toggle('portrait', file === 'mobile')
+  byId('full').href = src
+  tour.querySelector('.enlarge').href = src
+  byId('count').textContent = (current + 1) + ' / ' + screens.length
+  byId('step').textContent = title
+  byId('caption').textContent = caption
+}
+byId('prev').onclick = () => showScreen(current - 1)
+byId('next').onclick = () => showScreen(current + 1)
+tour.addEventListener('keydown', event => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault()
+    showScreen(current + (event.key === 'ArrowRight' ? 1 : -1))
+    if (screenButtons.includes(document.activeElement)) screenButtons[current].focus()
+  }
+})
+
+// Dialog fragments are shareable and participate in Back/Forward navigation.
+function ordinaryClick(event) {
+  return !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0
+}
+const triggers = [...document.querySelectorAll('[data-dialog]')]
+let returnTo
+function syncDialog() {
+  const target = byId(location.hash.slice(1))
+  for (const dialog of document.querySelectorAll('dialog[open]')) {
+    if (dialog !== target) dialog.close()
+  }
+  // Restoring a fragment can move focus to the previous section after close().
+  // Return keyboard users to the exact link that launched the dialog.
+  if (returnTo && !target?.matches('dialog')) {
+    const {trigger, y} = returnTo
+    returnTo = null
+    window.scrollTo({top:y, behavior:'instant'})
+    trigger.focus({preventScroll:true})
+  }
+  if (!target?.matches('dialog') || !target.showModal || target.open) return
+  const trigger = triggers[history.state?.opener]
+  if (trigger) returnTo = {trigger, y:window.scrollY}
+  if (target === tour) showScreen(0)
+  target.showModal()
+  target.scrollTop = 0
+}
+
+function dismiss(dialog) {
+  if (history.state?.portfolioDialog === dialog.id) {
+    history.back()
+    return
+  }
+  dialog.close()
+  if (location.hash === '#' + dialog.id) {
+    // A visitor arriving via a direct link has no previous site entry.
+    history.replaceState(null, '', location.pathname + location.search)
+    triggers.find(t => t.dataset.dialog === dialog.id)?.focus()
+  }
+}
+for (const [opener, trigger] of triggers.entries()) {
+  const dialog = byId(trigger.dataset.dialog)
+  if (!dialog.showModal) continue
+  trigger.setAttribute('aria-haspopup', 'dialog')
+  trigger.setAttribute('aria-controls', dialog.id)
+  trigger.href = '#' + dialog.id
+  if (trigger.dataset.caption) trigger.querySelector('.caption').textContent = trigger.dataset.caption
+  trigger.onclick = event => {
+    if (!ordinaryClick(event)) return
+    event.preventDefault()
+    trigger.focus({preventScroll:true})
+    history.pushState({portfolioDialog:dialog.id, opener}, '', trigger.hash)
+    syncDialog()
+  }
+}
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').onclick = () => dismiss(dialog)
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault()
+    dismiss(dialog)
+  })
+  dialog.onclick = event => {
+    if (event.target !== dialog) return
+    const rect = dialog.getBoundingClientRect()
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dismiss(dialog)
+  }
+}
+window.addEventListener('hashchange', syncDialog)
+window.addEventListener('pageshow', syncDialog)
+document.addEventListener('DOMContentLoaded', syncDialog)
+
+// Prepare a draft locally. No submission service or client data storage.
+const form = byId('brief')
+const service = byId('service')
+const goal = byId('goal')
+const timeline = byId('timeline')
+const feedback = byId('status')
+const fallback = byId('fallback')
+const defaultMessage = feedback.textContent
+const examples = {
+  'AI tool or automation': 'We want to route requests to the right team based on the message.',
+  'Interactive 3D walkthrough': 'We have floor plans and need a walkthrough for a client review.',
+  '4K architectural film': 'We need a short film showing the lighting and finishes in a new apartment.',
+  'Walkthrough and film': 'We’d like to show our clients a renovation in 3D before construction starts.'
+}
+function updateExample() {
+  goal.placeholder = examples[service.value] || 'We need a dashboard to track orders across three stores.'
+}
+let copyVersion = 0
+function resetFeedback() {
+  copyVersion++
+  feedback.textContent = defaultMessage
+  fallback.hidden = true
+  fallback.value = ''
+  goal.setCustomValidity('')
+}
+function startInquiry(type, text) {
+  const activeDialog = document.querySelector('dialog[open]')
+  returnTo = null
+  activeDialog?.close()
+  service.value = type
+  if (text !== undefined) {
+    goal.value = text
+    goal.rows = 9
+    goal.setSelectionRange(0, 0)
+    goal.scrollTop = 0
+  }
+  updateExample()
+  resetFeedback()
+  if (location.hash !== '#contact') {
+    if (activeDialog) history.replaceState(null, '', '#contact')
+    else history.pushState(null, '', '#contact')
+  }
+  // Keep the actual fields in view on short screens, even with a long draft.
+  const compact = matchMedia('(max-width: 760px), (max-height: 700px)').matches
+  const target = compact ? form : byId('contact')
+  target.scrollIntoView({block:'start', behavior:'instant'})
+  if (text !== undefined) goal.focus({preventScroll:true})
+  else service.focus({preventScroll:true})
+}
+function usePlannerBrief(type, text) {
+  if (goal.value.trim() && goal.value !== text &&
+      !window.confirm('Replace the existing project description in your inquiry with this brief?')) return
+  startInquiry(type, text)
+}
+service.onchange = updateExample
+for (const link of document.querySelectorAll('[data-service]')) {
+  link.onclick = event => {
+    if (!ordinaryClick(event)) return
+    event.preventDefault()
+    startInquiry(link.dataset.service)
+  }
+}
+function compose() {
+  const body = ['Hi Harshit,', '']
+  if (service.selectedIndex) body.push('Project type: ' + service.value, '')
+  body.push(goal.value.trim())
+  if (timeline.value.trim()) body.push('', 'Target date: ' + timeline.value.trim())
+  body.push('', 'Could you let me know how you’d approach this and what it might cost?')
+  return body.join('\n')
+}
+form.oninput = resetFeedback
+function validate() {
+  goal.setCustomValidity(goal.value.trim() ? '' : 'Add a short project description.')
+  return form.reportValidity()
+}
+form.onsubmit = async event => {
+  event.preventDefault()
+  if (!validate()) return
+  resetFeedback()
+  const version = copyVersion
+  const brief = compose()
+  try {
+    await navigator.clipboard.writeText(brief)
+    if (version !== copyVersion) return
+    feedback.textContent = 'Brief copied. Paste it into a LinkedIn message.'
+  } catch {
+    if (version !== copyVersion) return
+    fallback.hidden = false
+    fallback.value = brief
+    fallback.focus()
+    fallback.select()
+    feedback.textContent = 'Copy the selected text below into a LinkedIn message.'
+  }
+}
+updateExample()
+form.hidden = false
+
+const houseDialog = document.getElementById('house')
+houseDialog.addEventListener('close', () => houseDialog.querySelector('video').pause())
+
+function openInquiry(includeBrief) {
+  const recipient = ['hdm23061993','gmail.com'].join('@')
+  const subject = includeBrief && service.selectedIndex ? 'Project inquiry — ' + service.value : 'Project inquiry'
+  const body = includeBrief ? '&body=' + encodeURIComponent(compose()) : ''
+  window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + body
+}
+byId('email-me').hidden = false
+byId('email-me').onclick = () => openInquiry(false)
+byId('send-brief').onclick = () => {
+  if (!validate()) return
+  resetFeedback()
+  feedback.textContent = 'If your email app doesn’t open, copy your brief and message me on LinkedIn.'
+  openInquiry(true)
+}
