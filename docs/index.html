@@ -13,7 +13,7 @@
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
     } catch { /* Storage may be disabled. */ }
   </script>
-  <link rel="stylesheet" href="style.css?v=cycle">
+  <link rel="stylesheet" href="style.css?v=film">
   <noscript>
     <style>
       #intro, .hero a[data-dialog="planner"], #ai {display:none}
@@ -26,13 +26,13 @@
   </noscript>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='orangered'/%3E%3C/svg%3E">
   <script defer src="knot.js"></script>
-  <script defer src="portfolio.js?v=cycle"></script>
+  <script defer src="portfolio.js?v=film"></script>
   <script defer src="planner-model.js"></script>
   <script defer src="planner.js"></script>
   <!-- discovery -->
   <link rel="alternate" type="application/json" href="portfolio.json" title="Portfolio catalog">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Portfolio guide">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Harshit Mehta | Portfolio","mainEntity":{"@type":"Person","name":"Harshit Mehta","jobTitle":"AI-Focused Full-Stack Developer","knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"hasPart":[{"@type":"CreativeWork","name":"AI Project Planner","url":"index.html#planner","description":"Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."},{"@type":"CreativeWork","name":"Cookbook","url":"https://mycooklog.vercel.app/","description":"Find recipes, adjust servings and follow cooking steps."},{"@type":"CreativeWork","name":"Family Finance Tracker","url":"https://expense-tracker-nine-navy-20.vercel.app/","description":"Explore fictional household finances in a read-only demo as an admin or a member."},{"@type":"CreativeWork","name":"Realistic Interactive 3D Walkthrough","url":"walkthrough/index.html","description":"Explore Willow Heights in Design Views or walk through the model using WebGL 2."},{"@type":"VideoObject","name":"4K Ray-Traced Walkthrough Video","url":"index.html#house","description":"Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.","contentUrl":"walkthrough/tour.mp4","thumbnailUrl":"walkthrough/preview.jpg","duration":"PT5M13S"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Harshit Mehta | Portfolio","mainEntity":{"@type":"Person","name":"Harshit Mehta","jobTitle":"AI-Focused Full-Stack Developer","knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"hasPart":[{"@type":"CreativeWork","name":"AI Project Planner","url":"index.html#planner","description":"Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."},{"@type":"CreativeWork","name":"Cookbook","url":"https://mycooklog.vercel.app/","description":"Find recipes, adjust servings and follow cooking steps."},{"@type":"CreativeWork","name":"Family Finance Tracker","url":"https://expense-tracker-nine-navy-20.vercel.app/","description":"Explore fictional household finances in a read-only demo as an admin or a member."},{"@type":"CreativeWork","name":"Realistic Interactive 3D Walkthrough","url":"walkthrough/index.html","description":"Explore Willow Heights in Design Views or walk through the model using WebGL 2."},{"@type":"VideoObject","name":"4K Ray-Traced Walkthrough Video","url":"index.html#house","description":"Watch the Willow Heights walkthrough on YouTube.","embedUrl":"https://www.youtube.com/embed/tz1fr2aftAM","thumbnailUrl":"walkthrough/preview.jpg","duration":"PT5M13S"}]}</script>
   <!-- end discovery -->
 </head>
 <body id="top">
@@ -121,15 +121,15 @@
         </article>
         <article id="renovation">
           <div class="project">
-            <div class="cover room">
+            <a class="cover room" href="https://youtu.be/tz1fr2aftAM" data-dialog="house" aria-label="View Willow Heights project details">
               <img src="walkthrough/preview.jpg" width="1344" height="756" alt="Living room, bedroom and bathrooms at Willow Heights">
-              <small>Willow Heights</small>
-            </div>
+              <small>View project details →</small>
+            </a>
             <h3>Architecture</h3>
             <p>Explore the home at your own pace or follow the camera through each room.</p>
             <div class="architecture-links">
               <a href="walkthrough/index.html" target="_blank" rel="noopener">Realistic Interactive 3D Walkthrough <span aria-hidden="true">↗</span></a>
-              <a href="walkthrough/tour.mp4" data-dialog="house">4K Ray-Traced Walkthrough Video <span aria-hidden="true">→</span></a>
+              <a href="https://youtu.be/tz1fr2aftAM" target="_blank" rel="noopener">4K Ray-Traced Walkthrough Video <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -310,8 +310,8 @@
     <div class="dialog-head"><h2 id="house-title">4K Ray-Traced Walkthrough Video</h2><button type="button" class="close" aria-label="Close case study">×</button></div>
     <div class="case">
       <figure>
-        <video controls playsinline preload="none" poster="walkthrough/preview.jpg" aria-label="Willow Heights renovation film" src="walkthrough/tour.mp4"></video>
-        <figcaption>720p preview · 5 min 13 sec · Silent film</figcaption>
+        <a class="film-poster" href="https://youtu.be/tz1fr2aftAM" target="_blank" rel="noopener" aria-label="Watch Willow Heights on YouTube"><img src="walkthrough/preview.jpg" width="1344" height="756" alt="Willow Heights interiors"><span aria-hidden="true">▶</span></a>
+        <figcaption>4K · 5 min 13 sec · YouTube</figcaption>
       </figure>
       <div>
         <h3>Willow Heights</h3>
@@ -319,7 +319,7 @@
         <p>Watch the ray-traced film or open the interactive model to choose a room, adjust the lighting and walk through the home.</p>
         <div class="house-links">
           <a href="walkthrough/index.html" class="text-link" target="_blank" rel="noopener">Explore in 3D ↗</a>
-          <a href="walkthrough/tour.mp4" class="text-link" target="_blank" rel="noopener">Open film ↗</a>
+          <a href="https://youtu.be/tz1fr2aftAM" class="text-link" target="_blank" rel="noopener">Watch on YouTube ↗</a>
         </div>
         <a class="button" href="#contact" data-service="Walkthrough and film">Discuss a 3D project <span aria-hidden="true">↓</span></a>
       </div>

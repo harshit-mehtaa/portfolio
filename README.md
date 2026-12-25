@@ -44,7 +44,7 @@ The five images in docs/screens are captures from the [actual React frontend](ht
 
 ## Home Renovation Walkthrough
 
-The project card is at `#renovation` and its case study is in the `#house` dialog. The interactive model opens from Explore in 3D. The player uses walkthrough/tour.mp4 (720p) and loads on demand. The standalone 4K edition includes a separate full-resolution link.
+The project card is at `#renovation` and its case study is in the `#house` dialog. The interactive model opens from Explore in 3D. The video link opens [Willow Heights on YouTube](https://youtu.be/tz1fr2aftAM). The cover opens the case study.
 
 ## Verify changes
 

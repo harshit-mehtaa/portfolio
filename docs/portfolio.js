@@ -279,7 +279,7 @@ updateExample()
 form.hidden = false
 
 const houseDialog = document.getElementById('house')
-houseDialog.addEventListener('close', () => houseDialog.querySelector('video').pause())
+houseDialog.addEventListener('close', () => houseDialog.querySelector('video')?.pause())
 
 function openInquiry(includeBrief) {
   const recipient = ['hdm23061993','gmail.com'].join('@')

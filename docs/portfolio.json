@@ -50,10 +50,10 @@
     {
       "name": "4K Ray-Traced Walkthrough Video",
       "url": "index.html#house",
-      "description": "Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.",
+      "description": "Watch the Willow Heights walkthrough on YouTube.",
       "video": {
-        "url": "walkthrough/tour.mp4",
-        "quality": "720p preview of the 4K film",
+        "url": "https://youtu.be/tz1fr2aftAM",
+        "quality": "4K",
         "duration": "PT5M13S",
         "poster": "walkthrough/preview.jpg"
       }

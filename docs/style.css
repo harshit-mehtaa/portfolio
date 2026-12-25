@@ -351,3 +351,7 @@ dialog .actions {margin-top:16px}
 .architecture-links {width:100%;margin-top:auto}
 .architecture-links a {display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:11px 0;border-top:1px solid currentColor;font-size:15px;font-weight:700;line-height:1.3}
 .architecture-links span {font-size:20px}
+
+.film-poster {display:grid;place-items:center;position:relative}
+.film-poster span {position:absolute;border-radius:16px;color:white;background:#bc1717;padding:13px 25px;font-size:22px}
+.film-poster:hover span {background:#e31111}
