@@ -108,7 +108,9 @@ async function review(browser, width, height) {
   await hidden('#planner')
   await page.waitForFunction(() => document.activeElement === document.querySelector('#ai a'))
 
-  await page.focus('#finance a')
+  assert.equal(await page.getAttribute('#finance .architecture-links a','href'),'https://expense-tracker-nine-navy-20.vercel.app/')
+  await fits('#finance')
+  await page.focus('#finance [data-dialog]')
   await page.keyboard.press('Enter')
   await visible('#tour')
   await fits('#tour')
@@ -122,7 +124,7 @@ async function review(browser, width, height) {
   assert.equal(await page.innerText('#count'), '5 / 5')
   await page.keyboard.press('Escape')
   await hash('#contact')
-  await page.waitForFunction(() => document.activeElement === document.querySelector('#finance a'))
+  await page.waitForFunction(() => document.activeElement === document.querySelector('#finance [data-dialog]'))
   assert.equal(await page.locator('#renovation a').count(), 2)
   await fits('#renovation')
   await page.click('#renovation [data-dialog]')
@@ -152,7 +154,7 @@ async function main() {
     assert.match(await plain.title(), /Harshit Mehta/)
     assert.equal(await plain.isVisible('nav'), true)
     assert.equal(await plain.isVisible('.hero [href="#planner"]'), false)
-    assert.equal(await plain.getAttribute('#finance a','href'), 'screens/overview.png')
+    assert.equal(await plain.getAttribute('#finance [data-dialog]','href'), 'screens/overview.png')
     await plain.close()
     for (const [w,h] of [[320,568], [390,844], [844,390], [768,1024], [1280,720], [1440,900]]) {
       await review(browser,w,h)

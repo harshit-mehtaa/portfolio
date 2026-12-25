@@ -10,10 +10,11 @@ const services=Array.from(page.matchAll(/<h4>(.*?) <span/g),m=>m[1].replace('&am
 const projects=[
  ['AI Project Planner','index.html#planner','Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser.'],
  ['Cookbook','https://mycooklog.vercel.app/','Find recipes, adjust servings and follow cooking steps.'],
- ['Family Finance Tracker','index.html#tour','Explore spending, budgets and transactions in a screenshot tour with fictional household data.'],
+ ['Family Finance Tracker','https://expense-tracker-nine-navy-20.vercel.app/','Explore fictional household finances in a read-only demo as an admin or a member.'],
  ['Realistic Interactive 3D Walkthrough','walkthrough/index.html','Explore Willow Heights in Design Views or walk through the model using WebGL 2.'],
  ['4K Ray-Traced Walkthrough Video','index.html#house','Watch the silent Willow Heights film. This edition includes the '+quality+'.']
 ].map(([name,url,description])=>({name,url,description}))
+projects[2].tour='index.html#tour'
 projects[2].screenshots=['overview','import','transactions','budgets','mobile'].map(n=>'screens/'+n+'.png')
 projects[4].video={url:film,quality,duration:'PT5M13S',poster:'walkthrough/preview.jpg'}
 const options=Array.from(page.match(/<select id="service"[^>]*>([\s\S]*?)<\/select>/)[1].matchAll(/<option>(.*?)<\/option>/g),m=>m[1])
@@ -30,6 +31,7 @@ write('llms.txt',[
  '# Harshit Mehta','', '> '+person.jobTitle+'. '+services.join(', ')+'.','',
  '## Portfolio','', '- [Structured catalog](portfolio.json): Project links, media and browser controls. Resolve relative paths from this file.',
  '- [Services](index.html#services)', '- [About](index.html#about)',...projects.map(p=>'- ['+p.name+']('+p.url+'): '+p.description),
+ '- [Family Finance Tracker screenshot tour](index.html#tour)',
  '- [Film file]('+film+'): '+quality+', 5 min 13 sec.','',
  '## Plan a project','',
  'Open the planner in a browser with JavaScript. Choose My idea, enter up to 400 characters in English and select Suggest a scope. Review the project type and checklist. Download the brief or choose Use in inquiry.','',

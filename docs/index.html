@@ -32,7 +32,7 @@
   <!-- discovery -->
   <link rel="alternate" type="application/json" href="portfolio.json" title="Portfolio catalog">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Portfolio guide">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Harshit Mehta | Portfolio","mainEntity":{"@type":"Person","name":"Harshit Mehta","jobTitle":"AI-Focused Full-Stack Developer","sameAs":["https://www.linkedin.com/in/harshit-mehtaa"],"knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"hasPart":[{"@type":"CreativeWork","name":"AI Project Planner","url":"index.html#planner","description":"Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."},{"@type":"CreativeWork","name":"Cookbook","url":"https://mycooklog.vercel.app/","description":"Find recipes, adjust servings and follow cooking steps."},{"@type":"CreativeWork","name":"Family Finance Tracker","url":"index.html#tour","description":"Explore spending, budgets and transactions in a screenshot tour with fictional household data."},{"@type":"CreativeWork","name":"Realistic Interactive 3D Walkthrough","url":"walkthrough/index.html","description":"Explore Willow Heights in Design Views or walk through the model using WebGL 2."},{"@type":"VideoObject","name":"4K Ray-Traced Walkthrough Video","url":"index.html#house","description":"Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.","contentUrl":"walkthrough/tour.mp4","thumbnailUrl":"walkthrough/preview.jpg","duration":"PT5M13S"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Harshit Mehta | Portfolio","mainEntity":{"@type":"Person","name":"Harshit Mehta","jobTitle":"AI-Focused Full-Stack Developer","sameAs":["https://www.linkedin.com/in/harshit-mehtaa"],"knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"hasPart":[{"@type":"CreativeWork","name":"AI Project Planner","url":"index.html#planner","description":"Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."},{"@type":"CreativeWork","name":"Cookbook","url":"https://mycooklog.vercel.app/","description":"Find recipes, adjust servings and follow cooking steps."},{"@type":"CreativeWork","name":"Family Finance Tracker","url":"https://expense-tracker-nine-navy-20.vercel.app/","description":"Explore fictional household finances in a read-only demo as an admin or a member."},{"@type":"CreativeWork","name":"Realistic Interactive 3D Walkthrough","url":"walkthrough/index.html","description":"Explore Willow Heights in Design Views or walk through the model using WebGL 2."},{"@type":"VideoObject","name":"4K Ray-Traced Walkthrough Video","url":"index.html#house","description":"Watch the silent Willow Heights film. This edition includes the 720p preview of the 4K film.","contentUrl":"walkthrough/tour.mp4","thumbnailUrl":"walkthrough/preview.jpg","duration":"PT5M13S"}]}</script>
   <!-- end discovery -->
 </head>
 <body id="top">
@@ -107,16 +107,19 @@
           </a>
         </article>
         <article id="finance">
-          <a class="project" href="screens/overview.png" data-dialog="tour" data-caption="Tour the app">
-            <div class="cover dashboard">
+          <div class="project">
+            <a class="cover dashboard" href="https://expense-tracker-nine-navy-20.vercel.app/" target="_blank" rel="noopener" aria-label="Launch Family Finance Tracker demo in a new tab">
               <img class="desktop" src="screens/overview.png" alt="Family Finance Tracker dashboard on desktop" width="1980" height="1350" fetchpriority="high">
               <img class="mobile" src="screens/mobile.png" alt="Phone view" width="585" height="1268">
-              <small>App screens · Sample data</small>
-            </div>
+              <small>Live demo · Sample data</small>
+            </a>
             <h3>Family Finance Tracker</h3>
-            <p>How much can we still spend this month? I built a dashboard for Indian households to answer that question.</p>
-            <strong class="text-link"><span class="caption">View the dashboard</span> <span aria-hidden="true">→</span></strong>
-          </a>
+            <p>Explore a fictional household’s spending, budgets and investments as an admin or a family member.</p>
+            <div class="architecture-links">
+              <a href="https://expense-tracker-nine-navy-20.vercel.app/" target="_blank" rel="noopener">Launch live demo <span aria-hidden="true">↗</span></a>
+              <a href="screens/overview.png" data-dialog="tour">View screenshot tour <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </article>
         <article id="renovation">
           <div class="project">

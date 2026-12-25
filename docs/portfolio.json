@@ -26,8 +26,9 @@
     },
     {
       "name": "Family Finance Tracker",
-      "url": "index.html#tour",
-      "description": "Explore spending, budgets and transactions in a screenshot tour with fictional household data.",
+      "url": "https://expense-tracker-nine-navy-20.vercel.app/",
+      "description": "Explore fictional household finances in a read-only demo as an admin or a member.",
+      "tour": "index.html#tour",
       "screenshots": [
         "screens/overview.png",
         "screens/import.png",
