@@ -477,7 +477,7 @@ body:not(.walk) #smartButton,#smartButton[aria-expanded=true],header:has(#curtai
   <!-- end discovery -->
 <link rel="icon" href="./entrance.webp">
 <link rel="preload" as="image" href="./entrance.webp">
-<link rel="preload" as="script" href="./scene.js?v=2">
+<link rel="preload" as="script" href="./scene.js?v=3">
 <style>
 #times button{min-height:24px;min-width:24px}
 body:has(#load:not([hidden])) #photo{visibility:hidden}
@@ -637,7 +637,7 @@ body:has(#load:not([hidden])) #photo{visibility:hidden}
     retry.hidden = false
   }
   const scene = document.createElement('script')
-  scene.src = './scene.js?v=2'
+  scene.src = './scene.js?v=3'
   scene.onerror = failed
   function startupError(event) {
     if (event.filename === scene.src) failed()
