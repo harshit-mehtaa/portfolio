@@ -25,8 +25,23 @@ const actions={
  inquiry:{url:'index.html#contact',service:{selector:'#service',options},description:{selector:'#goal',maxLength:1200,required:true},targetDate:{selector:'#timeline',maxLength:70,required:false},copy:'#copy',openDraft:'#send-brief',sendsAutomatically:false}
 }
 write('portfolio.json',JSON.stringify({version:1,person,services,projects,actions},null,2)+'\n')
-const ld={'@context':'https://schema.org','@type':'ProfilePage',name:'Harshit Mehta | Portfolio',mainEntity:{'@type':'Person',...person,knowsAbout:services},hasPart:projects.map(({name,url,description,video})=>({'@type':video?'VideoObject':'CreativeWork',name,url,description,...(video?{embedUrl:film.replace('youtu.be/','www.youtube.com/embed/'),thumbnailUrl:video.poster,duration:video.duration}:{})}))}
-const block=['  <!-- discovery -->','  <link rel="alternate" type="application/json" href="portfolio.json" title="Portfolio catalog">','  <link rel="alternate" type="text/plain" href="llms.txt" title="Portfolio guide">','  <script type="application/ld+json">'+JSON.stringify(ld)+'</script>','  <!-- end discovery -->'].join('\n')
+const home='https://harshit-mehtaa.github.io/portfolio/'
+const absolute=url=>new URL(url.replace(/^index\.html/,'')||'./',home).href
+const tour=absolute(projects[3].url)
+const image=absolute(projects[4].video.poster)
+const author={'@type':'Person','@id':home+'#person',url:home,...person,knowsAbout:services}
+const ld={'@context':'https://schema.org','@type':'ProfilePage',name:'Harshit Mehta | Portfolio',url:home,mainEntity:author,hasPart:projects.map(({name,url,description,video})=>({'@type':video?'VideoObject':'CreativeWork',name,url:video?film:absolute(url),description,...(video?{embedUrl:film.replace('youtu.be/','www.youtube.com/embed/'),thumbnailUrl:image,duration:video.duration}:{})}))}
+function metadata(html,url){
+ const title=html.match(/<title>(.*?)<\/title>/)[1]
+ const description=html.match(/<meta name="description" content="([^"]+)"/)[1]
+ const og={type:'website',url,title,description,image,'image:width':1344,'image:height':756,'image:alt':'Willow Heights living room, bedroom and bathrooms',site_name:person.name}
+ return ['  <link rel="canonical" href="'+url+'">','  <meta name="twitter:card" content="summary_large_image">',...Object.entries(og).map(([key,value])=>'  <meta property="og:'+key+'" content="'+value+'">')].join('\n')
+}
+const walk=fs.readFileSync(file(projects[3].url),'utf8').replace(/  <!-- discovery -->[\s\S]*?  <!-- end discovery -->\n/,'')
+const work={'@context':'https://schema.org','@type':'CreativeWork',name:'Willow Heights interactive 3D home tour',url:tour,image,creator:author,inLanguage:'en'}
+write(projects[3].url,walk.replace('</head>', ['  <!-- discovery -->',metadata(walk,tour),'  <script type="application/ld+json">'+JSON.stringify(work)+'</script>','  <!-- end discovery -->','</head>'].join('\n')))
+write('sitemap.xml',['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...[home,tour].map(url=>'  <url><loc>'+url+'</loc></url>'),'</urlset>',''].join('\n'))
+const block=['  <!-- discovery -->',metadata(page,home),'  <link rel="alternate" type="application/json" href="portfolio.json" title="Portfolio catalog">','  <link rel="alternate" type="text/plain" href="llms.txt" title="Portfolio guide">','  <script type="application/ld+json">'+JSON.stringify(ld)+'</script>','  <!-- end discovery -->'].join('\n')
 page=page.replace('</head>',block+'\n</head>').replace('<form id="idea-form">','<form id="idea-form" aria-label="Suggest a project scope">')
 write('index.html',page)
 write('llms.txt',[
