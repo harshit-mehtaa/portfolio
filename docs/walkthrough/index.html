@@ -475,6 +475,13 @@ body:not(.walk) #smartButton,#smartButton[aria-expanded=true],header:has(#curtai
   <meta property="og:site_name" content="Harshit Mehta">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Willow Heights interactive 3D home tour","url":"https://harshit-mehtaa.github.io/portfolio/walkthrough/index.html","image":"https://harshit-mehtaa.github.io/portfolio/walkthrough/preview.jpg","creator":{"@type":"Person","@id":"https://harshit-mehtaa.github.io/portfolio/#person","url":"https://harshit-mehtaa.github.io/portfolio/","name":"Harshit Mehta","jobTitle":"AI-Focused Full-Stack Developer","knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"inLanguage":"en"}</script>
   <!-- end discovery -->
+<link rel="icon" href="./entrance.webp">
+<link rel="preload" as="image" href="./entrance.webp">
+<link rel="preload" as="script" href="./scene.js?v=2">
+<style>
+#times button{min-height:24px;min-width:24px}
+body:has(#load:not([hidden])) #photo{visibility:hidden}
+</style>
 </head>
 <body>
 <main id="stage" aria-label="Apartment walkthrough">
@@ -559,7 +566,7 @@ body:not(.walk) #smartButton,#smartButton[aria-expanded=true],header:has(#curtai
 <div id="times"><button data-hour="6" title="Sunrise" aria-label="Sunrise"><i data-icon="rise"></i></button><button data-hour="12" title="Noon" aria-label="Noon"><i data-icon="sun"></i></button><button data-hour="18" title="Sunset" aria-label="Sunset"><i data-icon="set"></i></button><button data-hour="21" title="Night" aria-label="Night"><i data-icon="moon"></i></button></div>
 </section>
 </footer>
-<div id="joystick" class="glass" aria-label="Touch joystick"><div></div></div>
+<div id="joystick" role="group" class="glass" aria-label="Touch joystick"><div></div></div>
 <dialog id="planDialog">
 <div class="between"><div><div class="eyebrow">WILLOW HEIGHTS <i></i> 0804</div><h2>Floor plan</h2></div><button class="icon glass close" aria-label="Close floor plan"><i data-icon="x"></i></button></div>
 <div class="planActions"><div id="travel"><button class="active" id="instant" aria-pressed="true">Jump to room</button><button id="guided" aria-pressed="false">Walk there in 3D</button></div>
@@ -630,7 +637,7 @@ body:not(.walk) #smartButton,#smartButton[aria-expanded=true],header:has(#curtai
     retry.hidden = false
   }
   const scene = document.createElement('script')
-  scene.src = './scene.js'
+  scene.src = './scene.js?v=2'
   scene.onerror = failed
   function startupError(event) {
     if (event.filename === scene.src) failed()
