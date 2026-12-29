@@ -5,7 +5,7 @@ const write=(name,data)=>fs.writeFileSync(file(name),data)
 let page=fs.readFileSync(file('index.html'),'utf8').replace(/  <!-- discovery -->[\s\S]*?  <!-- end discovery -->\n/,'')
 const film=page.match(/href="(https:\/\/youtu\.be\/[^"]+)"/)[1]
 const quality='4K'
-const organization={name:'Beyond the Build',description:'Software and architectural visualization studio based in India'}
+const organization={name:'Beyond the Build',description:'Software and architectural visualization studio based in India. Its founder brings 10+ years of professional industry experience'}
 const services=Array.from(page.matchAll(/<h4>(.*?) <span/g),m=>m[1].replace('&amp;','&'))
 const projects=[
  ['AI Project Planner','index.html#planner','Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser.'],
@@ -29,7 +29,7 @@ const home='https://harshit-mehtaa.github.io/portfolio/'
 const absolute=url=>new URL(url.replace(/^index\.html/,'')||'./',home).href
 const tour=absolute(projects[3].url)
 const image=absolute(projects[4].video.poster)
-const author={'@type':'Organization','@id':home+'#organization',url:home,...organization,knowsAbout:services}
+const author={'@type':'Organization','@id':home+'#organization',url:home,logo:absolute("brand/icon.png"),...organization,knowsAbout:services}
 const ld={'@context':'https://schema.org','@type':'WebSite',name:organization.name,url:home,mainEntity:author,hasPart:projects.map(({name,url,description,video})=>({'@type':video?'VideoObject':'CreativeWork',name,url:video?film:absolute(url),description,...(video?{embedUrl:film.replace('youtu.be/','www.youtube.com/embed/'),thumbnailUrl:image,duration:video.duration}:{})}))}
 function metadata(html,url){
  const title=html.match(/<title>(.*?)<\/title>/)[1]

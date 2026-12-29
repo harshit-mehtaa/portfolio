@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Beyond the Build | Web Apps, AI Tools &amp; 3D Walkthroughs</title>
   <meta name="description" content="Explore web apps, AI tools and architectural visualization by Beyond the Build. Tour a home in interactive 3D or watch the 4K walkthrough.">
+  <link rel="icon" href="brand/favicon.ico">
+  <link rel="apple-touch-icon" href="brand/apple.png">
   <meta name="color-scheme" content="light dark">
   <script>
     // Apply an explicit choice before the first paint. Otherwise CSS follows the OS.
@@ -13,7 +15,7 @@
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
     } catch { /* Storage may be disabled. */ }
   </script>
-  <link rel="stylesheet" href="style.css?v=btb">
+  <link rel="stylesheet" href="style.css?v=kit1">
   <noscript>
     <style>
       #intro, .hero a[data-dialog="planner"], #ai {display:none}
@@ -43,14 +45,17 @@
   <meta property="og:site_name" content="Beyond the Build">
   <link rel="alternate" type="application/json" href="portfolio.json" title="Portfolio catalog">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Portfolio guide">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Beyond the Build","url":"https://harshit-mehtaa.github.io/portfolio/","mainEntity":{"@type":"Organization","@id":"https://harshit-mehtaa.github.io/portfolio/#organization","url":"https://harshit-mehtaa.github.io/portfolio/","name":"Beyond the Build","description":"Software and architectural visualization studio based in India","knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"hasPart":[{"@type":"CreativeWork","name":"AI Project Planner","url":"https://harshit-mehtaa.github.io/portfolio/#planner","description":"Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."},{"@type":"CreativeWork","name":"Cookbook","url":"https://mycooklog.vercel.app/","description":"Find recipes, adjust servings and follow cooking steps."},{"@type":"CreativeWork","name":"Family Finance Tracker","url":"https://expense-tracker-nine-navy-20.vercel.app/","description":"Explore fictional household finances in a read-only demo as an admin or a member."},{"@type":"CreativeWork","name":"Realistic Interactive 3D Walkthrough","url":"https://harshit-mehtaa.github.io/portfolio/walkthrough/index.html","description":"Explore Willow Heights in Design Views or walk through the model using WebGL 2."},{"@type":"VideoObject","name":"4K Ray-Traced Walkthrough Video","url":"https://youtu.be/tz1fr2aftAM","description":"Watch the Willow Heights walkthrough on YouTube.","embedUrl":"https://www.youtube.com/embed/tz1fr2aftAM","thumbnailUrl":"https://harshit-mehtaa.github.io/portfolio/walkthrough/preview.jpg","duration":"PT5M13S"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Beyond the Build","url":"https://harshit-mehtaa.github.io/portfolio/","mainEntity":{"@type":"Organization","@id":"https://harshit-mehtaa.github.io/portfolio/#organization","url":"https://harshit-mehtaa.github.io/portfolio/","logo":"https://harshit-mehtaa.github.io/portfolio/brand/icon.png","name":"Beyond the Build","description":"Software and architectural visualization studio based in India. Its founder brings 10+ years of professional industry experience","knowsAbout":["Web apps & dashboards","Interactive 3D walkthroughs","4K architectural films","AI tools & automation"]},"hasPart":[{"@type":"CreativeWork","name":"AI Project Planner","url":"https://harshit-mehtaa.github.io/portfolio/#planner","description":"Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser."},{"@type":"CreativeWork","name":"Cookbook","url":"https://mycooklog.vercel.app/","description":"Find recipes, adjust servings and follow cooking steps."},{"@type":"CreativeWork","name":"Family Finance Tracker","url":"https://expense-tracker-nine-navy-20.vercel.app/","description":"Explore fictional household finances in a read-only demo as an admin or a member."},{"@type":"CreativeWork","name":"Realistic Interactive 3D Walkthrough","url":"https://harshit-mehtaa.github.io/portfolio/walkthrough/index.html","description":"Explore Willow Heights in Design Views or walk through the model using WebGL 2."},{"@type":"VideoObject","name":"4K Ray-Traced Walkthrough Video","url":"https://youtu.be/tz1fr2aftAM","description":"Watch the Willow Heights walkthrough on YouTube.","embedUrl":"https://www.youtube.com/embed/tz1fr2aftAM","thumbnailUrl":"https://harshit-mehtaa.github.io/portfolio/walkthrough/preview.jpg","duration":"PT5M13S"}]}</script>
   <!-- end discovery -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a href="#top" class="brand"><strong aria-hidden="true">btb<span>.</span></strong><span class="brand-name">Beyond the Build</span></a>
+      <a href="#top" class="brand" aria-label="Beyond the Build">
+        <img class="logo-light" src="brand/light.png" width="400" height="100" alt="Beyond the Build">
+        <img class="logo-dark" src="brand/dark.png" width="400" height="100" alt="Beyond the Build">
+      </a>
       <button class="menu" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="navigation" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <path d="M2 5h16M2 10h16M2 15h16"/>
@@ -73,7 +78,7 @@
   <main class="wrap" id="main" tabindex="-1">
     <section class="hero" aria-label="Introduction">
       <div>
-        <div class="label role">AI-Focused Full-Stack Developer</div>
+        <div class="label role">10+ years of industry experience</div>
         <h1>We build web apps,<br> AI tools <span>&amp;</span> 3D tours.</h1>
       </div>
       <div>
@@ -181,8 +186,8 @@
       <div>
         <h2 id="about-title" class="label">About us</h2>
         <h3>Beyond the Build</h3>
-        <p>Based in India, we build software and create architectural walkthroughs. Our projects start with a question about how someone will use a tool or a space.</p>
-        <p>For an interior designer, that might mean showing a client how the light changes across a room. For a family, it might mean seeing where the month’s spending went at a glance.</p>
+        <p>Beyond the Build is an independent studio based in India. Its founder brings 10+ years of professional industry experience to the studio’s work in software and architectural visualization.</p>
+        <p>We start by asking what someone needs to see or do. For an interior designer, that might mean showing a client how the light changes across a room. For a family, it might mean seeing where the month’s spending went at a glance.</p>
       </div>
     </section>
 
