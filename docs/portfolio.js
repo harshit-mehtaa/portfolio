@@ -282,7 +282,7 @@ const houseDialog = document.getElementById('house')
 houseDialog.addEventListener('close', () => houseDialog.querySelector('video')?.pause())
 
 function openInquiry(includeBrief) {
-  const recipient = ['hdm23061993','gmail.com'].join('@')
+  const recipient = ['beyondthebuild22','gmail.com'].join('@')
   const subject = includeBrief && service.selectedIndex ? 'Project inquiry — ' + service.value : 'Project inquiry'
   const body = includeBrief ? '&body=' + encodeURIComponent(compose()) : ''
   window.location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + body
