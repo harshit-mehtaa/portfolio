@@ -1,8 +1,8 @@
 {
-  "version": 1,
-  "person": {
-    "name": "Harshit Mehta",
-    "jobTitle": "AI-Focused Full-Stack Developer"
+  "version": 2,
+  "organization": {
+    "name": "Beyond the Build",
+    "description": "Software and architectural visualization studio based in India"
   },
   "services": [
     "Web apps & dashboards",

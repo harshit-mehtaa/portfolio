@@ -1,6 +1,6 @@
-# Harshit Mehta
+# Beyond the Build
 
-> AI-Focused Full-Stack Developer. Web apps & dashboards, Interactive 3D walkthroughs, 4K architectural films, AI tools & automation.
+> Software and architectural visualization studio based in India. Web apps & dashboards, Interactive 3D walkthroughs, 4K architectural films, AI tools & automation.
 
 ## Portfolio
 

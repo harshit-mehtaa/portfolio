@@ -5,7 +5,7 @@ const write=(name,data)=>fs.writeFileSync(file(name),data)
 let page=fs.readFileSync(file('index.html'),'utf8').replace(/  <!-- discovery -->[\s\S]*?  <!-- end discovery -->\n/,'')
 const film=page.match(/href="(https:\/\/youtu\.be\/[^"]+)"/)[1]
 const quality='4K'
-const person={name:'Harshit Mehta',jobTitle:'AI-Focused Full-Stack Developer'}
+const organization={name:'Beyond the Build',description:'Software and architectural visualization studio based in India'}
 const services=Array.from(page.matchAll(/<h4>(.*?) <span/g),m=>m[1].replace('&amp;','&'))
 const projects=[
  ['AI Project Planner','index.html#planner','Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser.'],
@@ -24,17 +24,17 @@ const actions={
  planner:{url:'index.html#planner',customIdea:'#own-idea',input:'#idea',maxLength:400,submit:'#idea-form button[type=submit]',result:'#plan-result',review:'#plan-type',download:'#save-plan',useInInquiry:'#use-plan'},
  inquiry:{url:'index.html#contact',service:{selector:'#service',options},description:{selector:'#goal',maxLength:1200,required:true},targetDate:{selector:'#timeline',maxLength:70,required:false},copy:'#copy',openDraft:'#send-brief',sendsAutomatically:false}
 }
-write('portfolio.json',JSON.stringify({version:1,person,services,projects,actions},null,2)+'\n')
+write('portfolio.json',JSON.stringify({version:2,organization,services,projects,actions},null,2)+'\n')
 const home='https://harshit-mehtaa.github.io/portfolio/'
 const absolute=url=>new URL(url.replace(/^index\.html/,'')||'./',home).href
 const tour=absolute(projects[3].url)
 const image=absolute(projects[4].video.poster)
-const author={'@type':'Person','@id':home+'#person',url:home,...person,knowsAbout:services}
-const ld={'@context':'https://schema.org','@type':'ProfilePage',name:'Harshit Mehta | Portfolio',url:home,mainEntity:author,hasPart:projects.map(({name,url,description,video})=>({'@type':video?'VideoObject':'CreativeWork',name,url:video?film:absolute(url),description,...(video?{embedUrl:film.replace('youtu.be/','www.youtube.com/embed/'),thumbnailUrl:image,duration:video.duration}:{})}))}
+const author={'@type':'Organization','@id':home+'#organization',url:home,...organization,knowsAbout:services}
+const ld={'@context':'https://schema.org','@type':'WebSite',name:organization.name,url:home,mainEntity:author,hasPart:projects.map(({name,url,description,video})=>({'@type':video?'VideoObject':'CreativeWork',name,url:video?film:absolute(url),description,...(video?{embedUrl:film.replace('youtu.be/','www.youtube.com/embed/'),thumbnailUrl:image,duration:video.duration}:{})}))}
 function metadata(html,url){
  const title=html.match(/<title>(.*?)<\/title>/)[1]
  const description=html.match(/<meta name="description" content="([^"]+)"/)[1]
- const og={type:'website',url,title,description,image,'image:width':1344,'image:height':756,'image:alt':'Willow Heights living room, bedroom and bathrooms',site_name:person.name}
+ const og={type:'website',url,title,description,image,'image:width':1344,'image:height':756,'image:alt':'Willow Heights living room, bedroom and bathrooms',site_name:organization.name}
  return ['  <link rel="canonical" href="'+url+'">','  <meta name="twitter:card" content="summary_large_image">',...Object.entries(og).map(([key,value])=>'  <meta property="og:'+key+'" content="'+value+'">')].join('\n')
 }
 const walk=fs.readFileSync(file(projects[3].url),'utf8').replace(/  <!-- discovery -->[\s\S]*?  <!-- end discovery -->\n/,'')
@@ -45,7 +45,7 @@ const block=['  <!-- discovery -->',metadata(page,home),'  <link rel="alternate"
 page=page.replace('</head>',block+'\n</head>').replace('<form id="idea-form">','<form id="idea-form" aria-label="Suggest a project scope">')
 write('index.html',page)
 write('llms.txt',[
- '# Harshit Mehta','', '> '+person.jobTitle+'. '+services.join(', ')+'.','',
+ '# '+organization.name,'', '> '+organization.description+'. '+services.join(', ')+'.','',
  '## Portfolio','', '- [Structured catalog](portfolio.json): Project links, media and browser controls. Resolve relative paths from this file.',
  '- [Services](index.html#services)', '- [About](index.html#about)',...projects.map(p=>'- ['+p.name+']('+p.url+'): '+p.description),
  '- [Cookbook screenshot tour](index.html#cook-tour)',

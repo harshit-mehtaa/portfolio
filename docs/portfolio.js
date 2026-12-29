@@ -244,7 +244,7 @@ for (const link of document.querySelectorAll('[data-service]')) {
   }
 }
 function compose() {
-  const body = ['Hi Harshit,', '']
+  const body = ['Hello Beyond the Build,', '']
   if (service.selectedIndex) body.push('Project type: ' + service.value, '')
   body.push(goal.value.trim())
   if (timeline.value.trim()) body.push('', 'Target date: ' + timeline.value.trim())

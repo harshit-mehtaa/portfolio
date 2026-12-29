@@ -1,4 +1,4 @@
-# Harshit Mehta
+# Beyond the Build
 
 Open [docs/index.html](docs/index.html) in a browser. This site needs no build step or runtime dependencies. Paths in this guide are relative to this README, which is at the repository root.
 

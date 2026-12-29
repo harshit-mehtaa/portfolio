@@ -55,7 +55,7 @@ header {position:sticky;top:0;z-index:2;background:var(--paper)}
 .bar {height:80px;border-bottom:1px solid var(--line)}
 .brand {gap:16px;font-weight:bold;letter-spacing:-.035em;font-size:18px}
 .brand strong {font-size:38px;letter-spacing:-.09em}
-.brand span,h1 span,.split h3 span {color:var(--accent)}
+.brand strong span,h1 span,.split h3 span {color:var(--accent)}
 nav,footer,.links,.actions,.controls {font-size:15px;font-weight:600}
 nav {gap:36px}
 nav a,.links a,footer a {padding-block:10px}
@@ -136,7 +136,8 @@ input::placeholder,textarea::placeholder {color:var(--soft);opacity:1}
 @media(max-width:950px){
   .header-actions {gap:9px}
 }
-@media(max-width:428px){
+@media(max-width:480px){
+  .bar .brand-name {white-space:normal;max-width:6em;line-height:1.05}
   .brand strong {display:none}
 }
 [hidden] {display:none!important}

@@ -174,7 +174,7 @@ async function main() {
     assert.equal(await plain.isVisible('#ai'), false)
     assert.match(await plain.innerText('#contact'), /Enable JavaScript/)
     assert.equal(await plain.locator('a[href^="mailto:"]').count(), 0)
-    assert.match(await plain.title(), /Harshit Mehta/)
+    assert.match(await plain.title(), /Beyond the Build/)
     assert.equal(await plain.isVisible('nav'), true)
     assert.equal(await plain.isVisible('.hero [href="#planner"]'), false)
     assert.equal(await plain.getAttribute('#finance [data-dialog]','href'), 'screens/overview.png')
