@@ -38,9 +38,9 @@ The app uses Next.js, Prisma, PostgreSQL and Auth.js. The portfolio links to the
 
 ## Family Finance Tracker
 
-[Launch the read-only demo](https://expense-tracker-nine-navy-20.vercel.app/) as a fictional admin or member. The local screenshot tour remains available at `#tour`.
+[Launch the live demo](https://expense-tracker-nine-navy-20.vercel.app/) to explore a sample household in the browser.
 
-The five images in docs/screens are captures from the [actual React frontend](https://github.com/harshit-mehtaa/expense-tracker/tree/b0e7aa4ccb3c4c37744a1c3b8d38fdd9c1da0b1a/frontend) with fictional API responses. The product tour runs locally using these images. It needs neither the app’s backend nor access to anyone’s accounts. Edit the screen order and copy in docs/portfolio.js.
+The seven screenshots in the [finance tour](docs/index.html#tour) come from the deployed [demo build](https://github.com/harshit-mehtaa/expense-tracker/tree/ab51535/frontend) using fictional data. The tour works offline.
 
 ## Home Renovation Walkthrough
 

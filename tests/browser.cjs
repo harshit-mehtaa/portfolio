@@ -135,14 +135,14 @@ async function review(browser, width, height) {
   await page.keyboard.press('Enter')
   await visible('#tour')
   await fits('#tour')
-  for (let i=1; i<=5; i++) {
+  for (let i=1; i<=7; i++) {
     await page.locator('#screen').evaluate(el => el.decode())
-    assert.equal(await page.innerText('#count'), i + ' / 5')
+    assert.equal(await page.innerText('#count'), i + ' / 7')
     assert.equal(await page.getAttribute('#full','href'), await page.getAttribute('#screen','src'))
     await page.keyboard.press('ArrowRight')
   }
   await page.keyboard.press('ArrowLeft')
-  assert.equal(await page.innerText('#count'), '5 / 5')
+  assert.equal(await page.innerText('#count'), '7 / 7')
   await page.keyboard.press('Escape')
   await hash('#contact')
   await page.waitForFunction(() => document.activeElement === document.querySelector('#finance [data-dialog]'))
@@ -177,7 +177,7 @@ async function main() {
     assert.match(await plain.title(), /Beyond the Build/)
     assert.equal(await plain.isVisible('nav'), true)
     assert.equal(await plain.isVisible('.hero [href="#planner"]'), false)
-    assert.equal(await plain.getAttribute('#finance [data-dialog]','href'), 'screens/overview.png')
+    assert.equal(await plain.getAttribute('#finance [data-dialog]','href'), 'screens/overview.png?v=ab51535')
     await plain.close()
     for (const [w,h] of [[320,568], [390,844], [844,390], [768,1024], [1280,720], [1440,900]]) {
       await review(browser,w,h)

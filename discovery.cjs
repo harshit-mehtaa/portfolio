@@ -10,14 +10,14 @@ const services=Array.from(page.matchAll(/<h4>(.*?) <span/g),m=>m[1].replace('&am
 const projects=[
  ['AI Project Planner','index.html#planner','Turn an English project idea into a checklist and downloadable brief. Runs locally in the browser.'],
  ['Cookbook','https://mycooklog.vercel.app/','Find recipes, adjust servings and follow cooking steps.'],
- ['Family Finance Tracker','https://expense-tracker-nine-navy-20.vercel.app/','Explore fictional household finances in a read-only demo as an admin or a member.'],
+ ['Family Finance Tracker','https://expense-tracker-nine-navy-20.vercel.app/','Explore a sample family’s finances, simulate a home loan rate change and compare Indian tax regimes.'],
  ['Realistic Interactive 3D Walkthrough','walkthrough/index.html','Explore Willow Heights in Design Views or walk through the model using WebGL 2.'],
  ['4K Ray-Traced Walkthrough Video','index.html#house','Watch the Willow Heights walkthrough on YouTube.']
 ].map(([name,url,description])=>({name,url,description}))
 projects[1].tour='index.html#cook-tour'
 projects[1].screenshots=['cookbook','cook-recipe','cook-scale','cook-units','cook-phone'].map(n=>'screens/'+n+'.jpg')
 projects[2].tour='index.html#tour'
-projects[2].screenshots=['overview','import','transactions','budgets','mobile'].map(n=>'screens/'+n+'.png')
+projects[2].screenshots=["overview","transactions","budgets","rate","tax","import","mobile"].map(n=>'screens/'+n+'.png?v=ab51535')
 projects[4].video={url:film,quality,duration:'PT5M13S',poster:'walkthrough/preview.jpg'}
 const options=Array.from(page.match(/<select id="service"[^>]*>([\s\S]*?)<\/select>/)[1].matchAll(/<option>(.*?)<\/option>/g),m=>m[1])
 const actions={

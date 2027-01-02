@@ -1,15 +1,12 @@
 // The gallery uses real product captures, with synthetic figures throughout.
 const screens = [
-  ['overview', 'Dashboard', 'See the household’s finances in one place',
-    'The dashboard combines bank balances, deposits and investments. In this sample household, the family has ₹26,600 left in its monthly budget.'],
-  ['import', 'Import', 'Bring in a bank statement',
-    'The import screen accepts statements from five Indian banks. Family members can review transactions and check for duplicates before saving.'],
-  ['transactions', 'Transactions', 'Separate spending from money moved',
-    'Here, ₹15,000 went to transfers and investments. Keeping that separate leaves ₹52,900 in spending. The daily chart helps the family find the transactions behind a spike.'],
-  ['budgets', 'Budgets', 'Check the month-end forecast',
-    'At the current pace, the family is projected to spend ₹78,090 of its ₹79,500 budget. That leaves a buffer of ₹1,410.'],
-  ['mobile', 'Mobile', 'Check balances on a phone',
-    'On a phone, the dashboard stacks the balances in one column. The button to add a purchase stays within reach at the bottom.']
+  ["overview","Home","See the family’s net worth over time","The dashboard shows how net worth has changed since April. Compare property, bank deposits and investments alongside the monthly budget."],
+  ["transactions","Spending","See where the money went","The sample family spent ₹82,608 in January. The tracker keeps ₹61,389 in transfers and investments separate from spending."],
+  ["budgets","Budgets","Check what’s left for the month","The household has used ₹63,818 of its ₹80,000 budget. The chart compares actual spending with an even pace through January."],
+  ["rate","Loans","What if the home loan rate rises?","At 9% instead of 8.5%, this family could keep the same EMI and pay for five more months, or pay ₹1,229 more each month and keep the original end date."],
+  ["tax","Tax Centre","Compare tax regimes by family member","The Tax Centre compares estimated tax under the old and new regimes for each earner, then adds up the difference for the household."],
+  ["import","Import","Bring in a bank statement","The import screen shows the three steps for adding a CSV or digital PDF statement from HDFC, SBI, ICICI, Axis or Kotak."],
+  ["mobile","Mobile","Check the dashboard on a phone","Switch between the whole family and individual members. The bottom bar keeps transactions and accounts within reach."]
 ]
 
 const byId = id => document.getElementById(id)
@@ -106,7 +103,7 @@ function setupTour(tour, screens, prefix, extension) {
   return () => showScreen(0)
 }
 const tours = new Map([
-  [byId('tour'), setupTour(byId('tour'), screens, '', '.png')],
+  [byId('tour'), setupTour(byId('tour'), screens, '', '.png?v=ab51535')],
   [byId('cook-tour'), setupTour(byId('cook-tour'), recipes, 'cook-', '.jpg')]
 ])
 

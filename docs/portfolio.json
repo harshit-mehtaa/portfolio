@@ -32,14 +32,16 @@
     {
       "name": "Family Finance Tracker",
       "url": "https://expense-tracker-nine-navy-20.vercel.app/",
-      "description": "Explore fictional household finances in a read-only demo as an admin or a member.",
+      "description": "Explore a sample family’s finances, simulate a home loan rate change and compare Indian tax regimes.",
       "tour": "index.html#tour",
       "screenshots": [
-        "screens/overview.png",
-        "screens/import.png",
-        "screens/transactions.png",
-        "screens/budgets.png",
-        "screens/mobile.png"
+        "screens/overview.png?v=ab51535",
+        "screens/transactions.png?v=ab51535",
+        "screens/budgets.png?v=ab51535",
+        "screens/rate.png?v=ab51535",
+        "screens/tax.png?v=ab51535",
+        "screens/import.png?v=ab51535",
+        "screens/mobile.png?v=ab51535"
       ]
     },
     {
